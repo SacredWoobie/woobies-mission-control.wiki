@@ -1,0 +1,40 @@
+# VAB and SPH
+
+> Applies to Woobie's Mission Control v0.3.0.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/editor-vab-landscape.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/editor-vab-landscape.png" width="900" alt="Populated v0.3.0 VAB craft analysis">
+  </a>
+</p>
+
+The Editor view combines a stock/mod-resource Craft Summary with MechJeb-backed stage simulation before launch. It works in both the VAB and SPH.
+
+## Craft Summary
+
+- Wet mass, dry mass, and resource mass in kilograms.
+- Part and stage counts.
+- Crew capacity.
+- Total and resource cost.
+- Every stock or mod resource currently aboard the craft.
+
+Resource bars use the same color language as Flight consumables. Craft Summary data comes from `KRPC.StageStats 0.2.1` and does not require a craft to be launched.
+
+## Analysis conditions
+
+Choose a reference body, altitude above sea level, and Mach number. The body list comes from the running game and therefore includes installed planet packs.
+
+Changing the body or completing a numeric edit schedules recalculation after a short pause. This delay prevents expensive repeated simulations while a value is still being typed. **Recalculate** remains available as a manual fallback.
+
+## Editor staging analysis
+
+Atmospheric and vacuum values are shown together for each propulsive stage:
+
+- stage and total delta-v;
+- initial TWR;
+- burn time;
+- current launch stage.
+
+On an airless body, atmospheric and vacuum results converge while TWR updates for the selected body's gravity.
+
+Full stage simulation requires MechJeb 2 and KRPC.MechJeb. If Craft Summary works but staging does not, verify those optional integrations and use the launcher's connection test.

@@ -1,0 +1,43 @@
+# Installation Options
+
+> Applies to Woobie's Mission Control v0.3.0.
+
+The first run of `Start KSP Dashboard.bat` offers four choices. Use Up/Down and Enter, or type the option number and press Enter.
+
+1. **Set up Dashboard and ESP32 Controlpad**
+2. **Set up just Mission Control Dashboard**
+3. **Set up just ESP32 Controlpad**
+4. **Exit**
+
+## What each option installs
+
+| Choice | Dashboard dependencies | Serial/control-pad dependencies | Installs `pyserial` |
+| --- | --- | --- | --- |
+| Dashboard + ESP32 | Yes | Yes | Yes |
+| Dashboard only | Yes | No | No |
+| ESP32 only | No | Yes | Yes |
+| Exit | No | No | No |
+
+The BAT creates a package-local `.venv` and installs only the selected dependencies. It does not add, upgrade, or remove packages in your system Python environment.
+
+Both component sections remain visible afterward. A component skipped during first run has a **Set up** button where its Start button would normally appear. Selecting it later adds only that component's dependencies to the existing `.venv`.
+
+## Files and folders
+
+Keep the extracted package intact:
+
+- `Dashboard` contains the launcher, Python runtime, compiled browser dashboard, and optional control-pad bridge.
+- `GameData` contains the three allowlisted Mission Control KSP services the launcher can install or repair.
+- `QUICKSTART.txt`, `README.md`, and `CHANGELOG.md` are offline references.
+
+Do not move the whole Dashboard folder into KSP's `GameData`. Only the three packaged service folders belong there.
+
+## Interrupted setup
+
+Run `Start KSP Dashboard.bat` again. It reuses and repairs the package-local environment. Setup details are written to `mission_control_setup.log`; review this file before sharing it because it may contain local paths.
+
+For a read-only diagnostic from Command Prompt:
+
+```bat
+"Start KSP Dashboard.bat" --check
+```

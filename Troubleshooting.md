@@ -1,0 +1,78 @@
+# Troubleshooting
+
+## Dashboard opens but remains offline or linking
+
+1. Confirm Dashboard Feed is still running in the launcher.
+2. Load a KSP save and enter Space Center, Tracking Station, the VAB/SPH, or Flight.
+3. Confirm kRPC is running at `127.0.0.1`, RPC `50000`, stream `50001`.
+4. Use **Test connection** in the launcher.
+5. Confirm no other process is using Mission Control port `8090`.
+
+The main menu is not sufficient because kRPC stops its servers while no save is loaded.
+
+## Test connection reports WinError 10061
+
+Nothing accepted the connection at the configured kRPC address and port. Check that a save is loaded, the kRPC server is started, and RPC is `50000`. Mission Control's `8090` port is not a replacement kRPC endpoint.
+
+## A service DLL is installed but unavailable
+
+Close and restart KSP, load the save again, and retest. Inspect `KSP.log` for assembly-load or kRPC service-registration errors. Use Install / Repair with KSP closed when a matching repair copy is available.
+
+Early v0.3.0 development installations may contain superseded `KRPC.MissionOverview.dll` or `KRPC.VesselScience.dll` files. The current installer backs them up and removes them automatically.
+
+## Kerbal Alarm Clock says unavailable
+
+1. Confirm Kerbal Alarm Clock Updated is installed and working in KSP.
+2. Confirm `WoobiesControlStats 0.2.1` is installed and registered.
+3. Restart KSP completely, load the save, and allow a few seconds for KAC's API to initialize.
+4. Run **Test connection** again.
+
+The service includes a scene-safe bootstrap that waits for KAC and retries the official kRPC bridge initializer. Module Manager cannot control plugin assembly load order and is not the fix for this issue.
+
+## Heat Management is missing System Heat
+
+Check the launcher's System Heat detection and verify `KRPC.SystemHeat 0.2.0` is registered. When System Heat is missing, unavailable, or has no active-vessel loops, the panel intentionally uses stock thermal monitoring in watts.
+
+## Craft Summary works but editor staging is blank
+
+Craft Summary comes from StageStats. Full staging simulation additionally requires compatible MechJeb 2 and KRPC.MechJeb installations. Review the compatibility preflight and restart KSP after changing DLLs.
+
+## Stock SAS reports Off
+
+Verify stock SAS is actually engaged and the vessel has SAS capability. When Smart A.S.S controls attitude, the tile intentionally reports **Smart A.S.S (MechJeb)** rather than stock SAS. Very brief stock-SAS toggles are filtered to avoid flicker.
+
+## Consumables show 0/0 for the current stage
+
+If vessel totals are correct but a stage row is not, use Install / Repair to confirm `KRPC.StageStats 0.2.1`, then restart KSP. Reverts and scene changes should rebuild stage/resource snapshots; stale older service DLLs can prevent that lifecycle behavior.
+
+## Notes does not appear
+
+- Select the main KSP folder in the launcher and restart Dashboard Feed.
+- Confirm Notes stores files under `GameData\Notes\Plugins\PluginData\notes` or the accepted lowercase `GameData\notes` variant.
+- For a Ship Log, confirm the vessel name matches KSP exactly.
+
+## ESP32 is not found
+
+Check Device Manager for the COM port and confirm the appropriate CP210x or CH340 driver is installed. If multiple candidates exist, set `SERIAL_PORT = "COM5"` near the top of `panel_bridge.py`, replacing `COM5` with the real port.
+
+## First-run setup failed
+
+Run `Start KSP Dashboard.bat` again; it repairs the local `.venv`. Review `mission_control_setup.log` after removing any sensitive local paths.
+
+For a read-only diagnostic:
+
+```bat
+"Start KSP Dashboard.bat" --check
+```
+
+## Reporting a problem
+
+Include:
+
+- KSP and Python versions;
+- relevant mod versions;
+- affected Dashboard component and KSP scene;
+- what the launcher compatibility scan and Test connection report;
+- a short sanitized log excerpt and reproduction steps.
+
+Do not publish save files, authentication material, or logs containing private paths or other information you do not want public. [Open an issue](https://github.com/SacredWoobie/woobies-mission-control/issues/new) when the problem is repeatable.
