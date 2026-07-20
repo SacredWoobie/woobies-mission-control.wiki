@@ -11,13 +11,18 @@ Install or confirm these before running `Start KSP Dashboard.bat`:
 | Dependency | v0.3.0 known-good version | Why it is needed |
 | --- | --- | --- |
 | Kerbal Space Program 1 for Windows | `1.12.5` | The accepted game version |
-| Python | `3.14` | Creates and runs the package-local dashboard environment |
-| kRPC KSP mod/server | `0.5.4` | Supplies all live game data |
+| [Python](https://www.python.org/downloads/windows/) | `3.14` | Creates and runs the package-local dashboard environment |
+| [kRPC KSP mod/server](https://github.com/krpc/krpc/releases/tag/v0.5.4) | `0.5.4` | Supplies all live game data |
 | Internet access | First setup only | Downloads the pinned Python packages into the local environment |
 
 Install the standard Windows build of Python 3.14 so the launcher can find it.
 Keep the extracted release in a writable folder outside KSP's `GameData`
 directory.
+
+For KSP mods, [CKAN](https://github.com/KSP-CKAN/CKAN/releases/latest) is the
+recommended installation route and handles the normal `GameData` placement and
+dependencies. Use it to select the tested versions shown below. The linked
+GitHub projects are the upstream source and manual-download reference.
 
 ### Recommended for full functionality
 
@@ -27,12 +32,12 @@ the first connection:
 
 | Mod or integration | v0.3.0 tested version | What it enables |
 | --- | --- | --- |
-| MechJeb 2 + KRPC.MechJeb | `2.14.3.0` + `0.7.1` | Atmospheric/vacuum staging analysis and Smart A.S.S status |
-| System Heat | `0.9.1` | System Heat loop generation, rejection, net load, and temperature in kW |
-| Notes | `0.17.0.0` | Read-only note browser and pinned Flight note |
-| Kerbal Alarm Clock Updated | `3.14.2.7` | KAC alarms alongside stock alarms in Mission Control |
-| RemoteTech | Optional; supported through kRPC `0.5.4` | Signal-delay telemetry |
-| Near Future Electrical and related producers | Optional | Detailed reactor, solar, RTG, alternator, and fuel-cell output |
+| [MechJeb 2](https://github.com/MuMech/MechJeb2) + KRPC.MechJeb from [kRPC](https://github.com/krpc/krpc/releases/tag/v0.5.4) | `2.14.3.0` + `0.7.1` | Atmospheric/vacuum staging analysis and Smart A.S.S status |
+| [System Heat](https://github.com/KSPModStewards/SystemHeat/releases/tag/0.9.1) | `0.9.1` | System Heat loop generation, rejection, net load, and temperature in kW |
+| [Notes](https://github.com/zer0Kerbal/Notes/releases/tag/0.17.0.0-adoption) | `0.17.0.0` | Read-only note browser and pinned Flight note |
+| [Kerbal Alarm Clock Updated](https://github.com/linuxgurugamer/KerbalAlarmClock/releases/tag/3.14.2.7) | `3.14.2.7` | KAC alarms alongside stock alarms in Mission Control |
+| [RemoteTech](https://github.com/RemoteTechnologiesGroup/RemoteTech) | Optional; supported through kRPC `0.5.4` | Signal-delay telemetry |
+| [Near Future Electrical](https://github.com/post-kerbin-mining-corporation/NearFutureElectrical) and related producers | Optional | Detailed reactor, solar, RTG, alternator, and fuel-cell output |
 
 Without System Heat, the Heat Management panel automatically falls back to
 stock per-part thermal data. Missing optional integrations do not prevent
@@ -46,7 +51,8 @@ MechJeb requires the following pair:
 > **MechJeb `2.14.3.0` is intentionally the older, known-good version for
 > Mission Control v0.3.0.** Newer MechJeb releases may work, but have not been
 > validated with this dashboard/service combination. The launcher reports them
-> as untested and recommends selecting `2.14.3.0` for known-good compatibility.
+> as untested and recommends selecting `2.14.3.0` in CKAN for known-good
+> compatibility.
 
 See [Mods and Compatibility](Mods-and-Compatibility) for the complete acceptance
 matrix and fallback behavior.
