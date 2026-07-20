@@ -2,15 +2,81 @@
 
 > Applies to Woobie's Mission Control v0.3.0 on Windows.
 
-## Requirements
+## Before you start
 
-- Kerbal Space Program 1; v0.3.0 was accepted against KSP `1.12.5`.
-- Python `3.14` available from the command line.
-- The kRPC KSP mod/server; the accepted version is `0.5.4`.
-- A writable folder outside KSP's `GameData` directory.
-- Internet access during first-run Python dependency installation.
+### Required for the dashboard
 
-Node.js, Vite, pnpm, and the React source are development tools and are not required by an end user.
+Install or confirm these before running `Start KSP Dashboard.bat`:
+
+| Dependency | v0.3.0 known-good version | Why it is needed |
+| --- | --- | --- |
+| Kerbal Space Program 1 for Windows | `1.12.5` | The accepted game version |
+| Python | `3.14` | Creates and runs the package-local dashboard environment |
+| kRPC KSP mod/server | `0.5.4` | Supplies all live game data |
+| Internet access | First setup only | Downloads the pinned Python packages into the local environment |
+
+Install the standard Windows build of Python 3.14 so the launcher can find it.
+Keep the extracted release in a writable folder outside KSP's `GameData`
+directory.
+
+### Recommended for full functionality
+
+The dashboard can start without the following mods. Install the integrations
+you want before launching KSP if you want their panels and data available on
+the first connection:
+
+| Mod or integration | v0.3.0 tested version | What it enables |
+| --- | --- | --- |
+| MechJeb 2 + KRPC.MechJeb | `2.14.3.0` + `0.7.1` | Atmospheric/vacuum staging analysis and Smart A.S.S status |
+| System Heat | `0.9.1` | System Heat loop generation, rejection, net load, and temperature in kW |
+| Notes | `0.17.0.0` | Read-only note browser and pinned Flight note |
+| Kerbal Alarm Clock Updated | `3.14.2.7` | KAC alarms alongside stock alarms in Mission Control |
+| RemoteTech | Optional; supported through kRPC `0.5.4` | Signal-delay telemetry |
+| Near Future Electrical and related producers | Optional | Detailed reactor, solar, RTG, alternator, and fuel-cell output |
+
+Without System Heat, the Heat Management panel automatically falls back to
+stock per-part thermal data. Missing optional integrations do not prevent
+unrelated dashboard panels from working.
+
+MechJeb requires the following pair:
+
+- MechJeb 2 `2.14.3.0`;
+- KRPC.MechJeb `0.7.1`, included with the complete kRPC `0.5.4` package.
+
+> **MechJeb `2.14.3.0` is intentionally the older, known-good version for
+> Mission Control v0.3.0.** Newer MechJeb releases may work, but have not been
+> validated with this dashboard/service combination. The launcher reports them
+> as untested and recommends selecting `2.14.3.0` for known-good compatibility.
+
+See [Mods and Compatibility](Mods-and-Compatibility) for the complete acceptance
+matrix and fallback behavior.
+
+### Installed or provided by Mission Control
+
+You need to install **Python itself**, but you should not manually install the
+dashboard's Python packages. First-run setup creates a package-local `.venv`
+and installs only the dependencies for the components you select:
+
+| Selected component | Installed automatically in `.venv` |
+| --- | --- |
+| Mission Control Dashboard | Python `krpc` `0.5.4` and `websockets` `16.0` |
+| ESP32 Controlpad | Python `krpc` `0.5.4` and `pyserial` `3.5` |
+
+This does not add, upgrade, or remove packages in your system Python
+environment. Selecting both components installs the combined set; a skipped
+component can be set up later from the launcher.
+
+The complete release also includes the compiled React dashboard and these
+Mission Control kRPC services:
+
+- WoobiesControlStats `0.2.1`;
+- KRPC.StageStats `0.2.1`;
+- KRPC.SystemHeat `0.2.0`.
+
+Do not download those services separately. After selecting your KSP folder,
+use the launcher's **Install / Repair** action to place or repair them in
+`GameData`. Node.js, Vite, pnpm, and React source are development tools and are
+not required by an end user.
 
 ## Install
 

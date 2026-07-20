@@ -2,6 +2,23 @@
 
 > This is the v0.3.0 acceptance matrix. Other versions may work, but have not necessarily received equivalent testing.
 
+## What you need before first run
+
+The minimum live-dashboard setup is KSP `1.12.5`, Python `3.14`, and the kRPC
+KSP mod/server `0.5.4`. First-run setup also needs internet access. The launcher
+creates an isolated Python environment and installs Python `krpc` `0.5.4` and
+`websockets` `16.0` automatically; `pyserial` `3.5` is added only if the ESP32
+component is selected.
+
+All other mods in this page are feature-specific integrations, not requirements
+for opening the dashboard.
+
+> **MechJeb compatibility:** staging analysis and Smart A.S.S use MechJeb 2
+> `2.14.3.0` with KRPC.MechJeb `0.7.1`. MechJeb `2.14.3.0` is the intentionally
+> older version tested with Mission Control v0.3.0. Newer releases may work but
+> are unvalidated; choose `2.14.3.0` in CKAN for the known-good combination.
+> KRPC.MechJeb `0.7.1` is included in the complete kRPC `0.5.4` package.
+
 | Software or mod | v0.3.0 accepted version/status |
 | --- | --- |
 | Kerbal Space Program 1 | `1.12.5` |
