@@ -1,14 +1,24 @@
 # Mission Control Overview
 
-> Applies to Woobie's Mission Control v0.3.0.
+> Applies to Woobie's Mission Control v0.4.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/mission-control-landscape.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/mission-control-landscape.png" width="900" alt="Populated v0.3.0 Mission Control overview">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.0/docs/images/v0.4.0/space-center-overview.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.0/docs/images/v0.4.0/space-center-overview.png" width="900" alt="Woobie's Mission Control v0.4.0 Space Center overview">
   </a>
 </p>
 
 Space Center and Tracking Station scenes show a read-only program overview. Economy fields automatically follow the current save mode, so Science or Sandbox saves do not reserve empty space for unavailable career values.
+
+## Transfer windows
+
+The interplanetary window board uses the live game's body catalog and MechJeb
+transfer planner. Refreshing it calculates the next ideal departure to each
+eligible destination without changing the active vessel or creating a maneuver.
+Supported planet packs appear automatically.
+
+The board is intended for program-level scheduling. Open the Delta-V planner
+when you need a saved multi-leg mission or a selectable porkchop plot.
 
 ## Program status
 

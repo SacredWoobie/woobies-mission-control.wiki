@@ -1,6 +1,6 @@
 # Installation Options
 
-> Applies to Woobie's Mission Control v0.3.0.
+> Applies to Woobie's Mission Control v0.4.0.
 
 The first run of `Start KSP Dashboard.bat` offers four choices. Use Up/Down and Enter, or type the option number and press Enter.
 
@@ -27,10 +27,11 @@ Both component sections remain visible afterward. A component skipped during fir
 Keep the extracted package intact:
 
 - `Dashboard` contains the launcher, Python runtime, compiled browser dashboard, and optional control-pad bridge.
-- `GameData` contains the three allowlisted Mission Control KSP services the launcher can install or repair.
+- `GameData` contains the four allowlisted Mission Control KSP services the launcher can install or repair.
 - `QUICKSTART.txt`, `README.md`, and `CHANGELOG.md` are offline references.
 
-Do not move the whole Dashboard folder into KSP's `GameData`. Only the three packaged service folders belong there.
+Do not move the whole Dashboard folder into KSP's `GameData`. Only the four
+packaged service folders belong there.
 
 ## Interrupted setup
 

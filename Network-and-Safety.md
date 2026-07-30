@@ -2,26 +2,49 @@
 
 ## Local dashboard
 
-v0.3.0 serves its compiled browser files and WebSocket telemetry from `127.0.0.1:8090` by default. Both the UI and telemetry remain on the local computer.
+Version 0.4.0 serves its compiled browser files and WebSocket telemetry from
+`127.0.0.1:8090` by default. Both the interface and telemetry remain on the
+local computer.
 
-The WebSocket has no authentication or encryption. Do not modify the server to bind to a public interface or expose port `8090` to the internet or an untrusted network.
+The production server validates the loopback host and browser origin, but the
+WebSocket does not use a login or encryption. Do not bind it to a public
+interface or expose port `8090` to an untrusted network.
 
-## Read-only boundaries
+## KSP write boundary
 
-The browser dashboard, Mission Control overview, alarms, and Notes integration are read-only. They do not create maneuvers, change alarms, edit notes, select vessels, or control the craft.
+Telemetry, alarms, Notes, Mission Control, and planner calculations are
+read-only. The dashboard does not select vessels, edit notes or alarms, execute
+maneuver nodes, warp, steer, stage, or change throttle.
 
-The optional ESP32 bridge is different: it can stage and activate the abort action group. Its physical arm gates are safety controls, not a substitute for testing. Verify the complete path on a disposable craft.
+Transfer-node creation is the one direct KSP write available from the browser:
 
-## Update checks
+1. it is available only for a compatible saved transfer assigned to the active
+   craft;
+2. **Check maneuver** creates a connection-bound preview without changing KSP;
+3. **Create KSP node** requires a separate click and creates one validated
+   maneuver node;
+4. a reload, reconnect, or changed plan requires another preview.
 
-The launcher can make a cached HTTPS request to GitHub's public Releases API. It sends no Mission Control telemetry or GitHub authentication token. Automatic checks can be disabled and **Check now** remains available.
+The optional ESP32 bridge is separate. It can stage or trigger the abort action
+group after its physical arm checks. Test that path on a disposable craft.
 
 ## Local data
 
-Mission Control can store settings, Notes favorites, update state, and DLL backups under `%LOCALAPPDATA%\WoobiesMissionControl`. The extracted Dashboard folder also holds its package-local Python environment and runtime logs.
+Mission Control stores launcher settings, Notes favorites, planner libraries,
+update state, and DLL backups under `%LOCALAPPDATA%\WoobiesMissionControl`.
+Planner writes use revision checks and backup recovery so connected dashboard
+tabs share one local library.
 
-Logs and settings can include local filesystem paths. Review and sanitize them before posting publicly.
+The extracted Dashboard folder also contains its package-local Python
+environment and runtime logs. Logs and settings can include local filesystem
+paths; review them before posting them publicly.
 
-## DLL repair
+## Updates and DLL repair
 
-Install / Repair is deliberately limited to the three Mission Control service paths. It refuses to run while KSP is open, creates backups, and verifies replacements. Do not bypass those checks by manually copying unrelated DLL collections into GameData.
+The launcher can make a cached HTTPS request to GitHub's public Releases API.
+It sends no Mission Control telemetry or GitHub authentication token. Automatic
+checks can be disabled.
+
+Install / Repair is limited to the four Mission Control service paths. It
+refuses to run while KSP is open, creates backups, verifies replacements, and
+removes only known superseded bridge copies.

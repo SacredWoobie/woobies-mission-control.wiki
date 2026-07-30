@@ -1,12 +1,6 @@
 # Notes and Panel Customization
 
-> Applies to Woobie's Mission Control v0.3.0.
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/notes-drawer.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/notes-drawer.png" width="540" alt="Woobie's Mission Control Notes drawer">
-  </a>
-</p>
+> Applies to Woobie's Mission Control v0.4.0.
 
 ## Notes integration
 
@@ -32,7 +26,8 @@ Favorites are stored in `%LOCALAPPDATA%\WoobiesMissionControl\notes_favorites.js
 
 Flight and Mission Control panels collapse into square icons at the left edge. Hidden-panel choices persist in browser storage.
 
-- Flight uses instrument icons for Time & Comms, Ascension, Consumables, Heat, Electricity, Science, Staging, Target, Notes, and a pinned note.
+- Flight uses instrument icons for Time & Comms, Ascension, Consumables, Heat,
+  Electricity, Science, Staging, Mission Plan, Target, Notes, and a pinned note.
 - Mission Control uses rocket, Kerbonaut, and alarm-clock icons.
 - Datalink starts collapsed whenever the link is already connected and appears above Notes in every scene.
 - Notes stays available independently even when every scene panel is visible.

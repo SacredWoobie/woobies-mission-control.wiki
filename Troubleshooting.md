@@ -18,7 +18,9 @@ Nothing accepted the connection at the configured kRPC address and port. Check t
 
 Close and restart KSP, load the save again, and retest. Inspect `KSP.log` for assembly-load or kRPC service-registration errors. Use Install / Repair with KSP closed when a matching repair copy is available.
 
-Early v0.3.0 development installations may contain superseded `KRPC.MissionOverview.dll` or `KRPC.VesselScience.dll` files. The current installer backs them up and removes them automatically.
+Older installations may contain superseded `KRPC.MissionOverview.dll`,
+`KRPC.VesselScience.dll`, or `GameData\kRPC\KRPC.MechJeb.dll` files. The
+v0.4.0 installer backs them up and removes them automatically.
 
 ## Kerbal Alarm Clock says unavailable
 
@@ -31,11 +33,16 @@ The service includes a scene-safe bootstrap that waits for KAC and retries the o
 
 ## Heat Management is missing System Heat
 
-Check the launcher's System Heat detection and verify `KRPC.SystemHeat 0.2.0` is registered. When System Heat is missing, unavailable, or has no active-vessel loops, the panel intentionally uses stock thermal monitoring in watts.
+Check the launcher's System Heat detection and verify `KRPC.SystemHeat 0.2.2`
+is registered. When System Heat is missing, unavailable, or has no
+active-vessel loops, the panel intentionally uses stock thermal monitoring in
+watts.
 
 ## Craft Summary works but editor staging is blank
 
-Craft Summary comes from StageStats. Full staging simulation additionally requires compatible MechJeb 2 and KRPC.MechJeb installations. Review the compatibility preflight and restart KSP after changing DLLs.
+Craft Summary comes from StageStats. Full staging simulation additionally
+requires MechJeb 2 `2.15.3.0` and `KRPC.WoobiesMechJeb 0.8.6`. Review the
+compatibility preflight and restart KSP after changing DLLs.
 
 ## Stock SAS reports Off
 
@@ -43,7 +50,29 @@ Verify stock SAS is actually engaged and the vessel has SAS capability. When Sma
 
 ## Consumables show 0/0 for the current stage
 
-If vessel totals are correct but a stage row is not, use Install / Repair to confirm `KRPC.StageStats 0.2.1`, then restart KSP. Reverts and scene changes should rebuild stage/resource snapshots; stale older service DLLs can prevent that lifecycle behavior.
+If vessel totals are correct but a stage row is not, use Install / Repair to
+confirm `KRPC.StageStats 0.2.5`, then restart KSP. Reverts and scene changes
+should rebuild stage/resource snapshots; stale older service DLLs can prevent
+that lifecycle behavior.
+
+## Saved plans are missing or show a storage error
+
+- Confirm the dashboard footer says `PLANS · SHARED FILE`.
+- Check that `%LOCALAPPDATA%\WoobiesMissionControl` is writable by the current
+  Windows account.
+- Stop duplicate old Dashboard feeds before starting the v0.4.0 feed.
+- Keep the planner backup files if recovery is reported; do not replace them
+  with browser-local data from an older development build.
+
+## Create KSP node does nothing
+
+Reloading or reconnecting intentionally invalidates an uncommitted maneuver
+preview. The fixed v0.4.0 interface returns to **Check maneuver** instead of
+offering creation against that stale preview. Run the check again, review the
+new active-orbit burn, then select **Create KSP node**.
+
+If the dashboard reports `NODE CREATED` but no node appears in KSP, confirm the
+same vessel is still active and inspect `KSP.log` for WoobiesMechJeb errors.
 
 ## Notes does not appear
 

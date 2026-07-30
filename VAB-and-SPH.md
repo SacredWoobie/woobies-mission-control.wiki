@@ -1,10 +1,10 @@
 # VAB and SPH
 
-> Applies to Woobie's Mission Control v0.3.0.
+> Applies to Woobie's Mission Control v0.4.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/editor-vab-landscape.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/editor-vab-landscape.png" width="900" alt="Populated v0.3.0 VAB craft analysis">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.0/docs/images/v0.4.0/editor-vab-mission-plan.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.0/docs/images/v0.4.0/editor-vab-mission-plan.png" width="900" alt="Woobie's Mission Control v0.4.0 VAB analysis with a pinned resonant-orbit plan">
   </a>
 </p>
 
@@ -18,7 +18,7 @@ The Editor view combines a stock/mod-resource Craft Summary with MechJeb-backed 
 - Total and resource cost.
 - Every stock or mod resource currently aboard the craft.
 
-Resource bars use the same color language as Flight consumables. Craft Summary data comes from `KRPC.StageStats 0.2.1` and does not require a craft to be launched.
+Resource bars use the same color language as Flight consumables. Craft Summary data comes from `KRPC.StageStats 0.2.5` and does not require a craft to be launched.
 
 ## Analysis conditions
 
@@ -31,10 +31,19 @@ Changing the body or completing a numeric edit schedules recalculation after a s
 Atmospheric and vacuum values are shown together for each propulsive stage:
 
 - stage and total delta-v;
-- initial TWR;
+- start-to-burnout TWR;
 - burn time;
 - current launch stage.
 
 On an airless body, atmospheric and vacuum results converge while TWR updates for the selected body's gravity.
 
-Full stage simulation requires MechJeb 2 and KRPC.MechJeb. If Craft Summary works but staging does not, verify those optional integrations and use the launcher's connection test.
+Full stage simulation requires MechJeb 2 and `KRPC.WoobiesMechJeb`. If Craft
+Summary works but staging does not, verify those integrations and use the
+launcher's connection test.
+
+## Assigned plan
+
+A saved plan assigned to the current craft appears beside the editor analysis.
+This makes it possible to compare the vehicle with its mission before launch.
+The editor view is read-only: checking off mission steps and creating transfer
+nodes are Flight-only actions.

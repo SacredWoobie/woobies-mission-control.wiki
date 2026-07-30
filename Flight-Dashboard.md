@@ -1,14 +1,17 @@
 # Flight Dashboard
 
-> Applies to Woobie's Mission Control v0.3.0.
+> Applies to Woobie's Mission Control v0.4.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/flight-dashboard-landscape.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/flight-dashboard-landscape.png" width="900" alt="Populated v0.3.0 Flight dashboard">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.0/docs/images/v0.4.0/flight-dashboard-mission-planning.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.0/docs/images/v0.4.0/flight-dashboard-mission-planning.png" width="900" alt="Woobie's Mission Control v0.4.0 Flight dashboard with a pinned mission plan">
   </a>
 </p>
 
-The Flight view keeps the active vessel's important telemetry visible on a second display. Data is read-only; flight actions remain in KSP except for the separately configured ESP32 control pad.
+The Flight view keeps the active vessel's important telemetry and assigned
+mission plan visible on a second display. Most data is read-only. The dashboard
+can create one explicitly previewed transfer node; executing that node and all
+other flight actions remain in KSP.
 
 ## Panels
 
@@ -21,6 +24,7 @@ The Flight view keeps the active vessel's important telemetry visible on a secon
 | Electricity | Total output plus reactor, solar, RTG, alternator, fuel-cell, and other contributors |
 | Science | Recoverable/transmittable science, experiment count, biome, situation, and career science total |
 | Staging Analysis | Atmospheric or vacuum delta-v, TWR, burn time, and per-stage results |
+| Mission Plan | Remaining budget, craft reserve, mission steps, and transfer readiness for the assigned craft |
 | Target | Target orbit, distance, relative velocity, and docking alignment when available |
 | Pinned note | One optional read-only note selected from the Notes drawer |
 
@@ -39,6 +43,20 @@ When Smart A.S.S is active, KSP can briefly toggle stock SAS before MechJeb take
 ## Staging mode
 
 Use **VAC** or **ATMO** in Staging Analysis. The active choice is blue and applies to summary and per-stage values. Atmospheric results depend on the current flight conditions; vacuum results show the vacuum simulation.
+
+Each stage shows its KSP stage number, start-to-burnout TWR range, and estimated
+burn time. The summary uses the active vessel and current reference body.
+
+## Mission progress
+
+An assigned Delta-V or Resonant Orbit plan appears as a normal Flight panel.
+Mission steps are checked off by the player; Mission Control does not infer that
+a burn or deployment is complete merely because time has passed.
+
+For a saved MechJeb departure, **Check maneuver** compares the planned transfer
+with the active parking orbit. **Create KSP node** appears only after a fresh
+preview passes the readiness checks. See [Mission Planning](Mission-Planning)
+for the complete workflow.
 
 ## Panel collapse behavior
 

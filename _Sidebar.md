@@ -3,11 +3,12 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Installation Options](Installation-Options)
-- [Upgrading to v0.3.0](Upgrading-to-v0.3.0)
+- [Upgrading to v0.4.0](Upgrading-to-v0.4.0)
 - [Launcher & Services](Launcher-and-Service-Maintenance)
 
 ### Dashboard
 
+- [Mission Planning](Mission-Planning)
 - [Flight Dashboard](Flight-Dashboard)
 - [Mission Control Overview](Mission-Control-Overview)
 - [VAB & SPH](VAB-and-SPH)
@@ -26,4 +27,4 @@
 
 ---
 
-[Download v0.3.0](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.3.0) · [Issues](https://github.com/SacredWoobie/woobies-mission-control/issues)
+[Download v0.4.0](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.4.0) · [Issues](https://github.com/SacredWoobie/woobies-mission-control/issues)

@@ -1,12 +1,6 @@
 # Launcher and Service Maintenance
 
-> Applies to Woobie's Mission Control v0.3.0. The v0.3.0 launcher retains the v0.2.4 compatibility and maintenance features while adding component-specific setup and the React loopback feed.
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/launcher.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.3.0/docs/images/v0.3.0/launcher.png" width="620" alt="Woobie's Mission Control v0.3.0 launcher">
-  </a>
-</p>
+> Applies to Woobie's Mission Control v0.4.0.
 
 ## What the launcher manages
 
@@ -16,7 +10,7 @@
 - Scans KSP, kRPC, MechJeb, supported mods, and Mission Control service versions and layout.
 - Offers read-only compatibility findings and suggested corrections.
 - Tests a live kRPC connection and expected registered services.
-- Installs or repairs only the three allowlisted Mission Control KSP services.
+- Installs or repairs only the four allowlisted Mission Control KSP services.
 - Checks GitHub for stable releases and shows version-specific What's New notes.
 - Reports optional Notes and System Heat detection.
 
@@ -26,7 +20,7 @@ Select the main KSP folder that contains `GameData`. The launcher checks:
 
 - KSP installation identity and version;
 - duplicate or misplaced core kRPC, MechJeb, and Mission Control DLLs;
-- installed kRPC, KRPC.MechJeb, and MechJeb 2 versions;
+- installed kRPC, KRPC.WoobiesMechJeb, and MechJeb 2 versions;
 - kRPC address, RPC port, stream port, automatic server start, and related saved settings;
 - installed versus packaged Mission Control service versions and SHA-256 hashes.
 
@@ -34,21 +28,24 @@ An untested version is not automatically treated as broken. **Review fixes** exp
 
 ## Mission Control KSP services
 
-| Folder and DLL | v0.3.0 version | Purpose |
+| Folder and DLL | v0.4.0 version | Purpose |
 | --- | --- | --- |
 | `WoobiesControlStats/WoobiesControlStats.dll` | `0.2.1.0` | Complete roster, stored science, stock thermal extensions, and KAC bridge recovery |
-| `KRPC.StageStats/KRPC.StageStats.dll` | `0.2.1.0` | Flight/editor staging and VAB/SPH Craft Summary |
-| `KRPC.SystemHeat/KRPC.SystemHeat.dll` | `0.2.0.0` | System Heat and electrical-generation telemetry |
+| `KRPC.StageStats/KRPC.StageStats.dll` | `0.2.5.0` | Flight/editor staging, TWR ranges, and VAB/SPH Craft Summary |
+| `KRPC.SystemHeat/KRPC.SystemHeat.dll` | `0.2.2.0` | System Heat and electrical-generation telemetry |
+| `KRPC.WoobiesMechJeb/KRPC.WoobiesMechJeb.dll` | `0.8.6.0` | MechJeb 2.15.3 staging and mission-transfer bridge |
 
 Green means an installed DLL exactly matches the packaged repair copy. Amber can indicate a current installed version for which this package has no matching repair copy. Missing, outdated, mismatched, or unverifiable changed DLLs appear in red.
 
 ## Install / Repair safeguards
 
 - Close KSP before using Install / Repair.
-- The launcher changes only the three service locations listed above.
+- The launcher changes only the four service locations listed above.
 - Existing DLLs are backed up under `%LOCALAPPDATA%\WoobiesMissionControl\dll_backups`.
 - Replacements are verified after copying.
-- Migration from early v0.3.0 builds also backs up and removes superseded `KRPC.MissionOverview.dll` and `KRPC.VesselScience.dll` files.
+- Migration backs up and removes superseded `KRPC.MissionOverview.dll`,
+  `KRPC.VesselScience.dll`, and upstream `GameData\kRPC\KRPC.MechJeb.dll`
+  copies that would otherwise duplicate a registered service.
 
 ## Test connection
 

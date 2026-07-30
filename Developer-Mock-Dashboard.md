@@ -33,6 +33,8 @@ PowerShell examples:
 - Updates Flight trends at 4 Hz.
 - Supports Editor reference-body, altitude, Mach, and recalculation commands.
 - Supports Notes browsing and pinning commands.
+- Supports transfer planning, maneuver-preview fixtures, and shared planner
+  persistence for UI development. It does not create a real KSP node.
 - Stores its process metadata and logs under ignored `tools\.mock`.
 - Validates the saved process identity before stopping anything.
 
