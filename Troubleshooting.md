@@ -20,12 +20,12 @@ Close and restart KSP, load the save again, and retest. Inspect `KSP.log` for as
 
 Older installations may contain superseded `KRPC.MissionOverview.dll`,
 `KRPC.VesselScience.dll`, or `GameData\kRPC\KRPC.MechJeb.dll` files. The
-v0.4.1 installer backs them up and removes them automatically.
+v0.4.2 installer backs them up and removes them automatically.
 
 ## Kerbal Alarm Clock says unavailable
 
 1. Confirm Kerbal Alarm Clock Updated is installed and working in KSP.
-2. Confirm `WoobiesControlStats 0.2.1` is installed and registered.
+2. Confirm `WoobiesControlStats 0.2.3` is installed and registered.
 3. Restart KSP completely, load the save, and allow a few seconds for KAC's API to initialize.
 4. Run **Test connection** again.
 
@@ -67,9 +67,17 @@ that lifecycle behavior.
 - Confirm the dashboard footer says `PLANS · SHARED FILE`.
 - Check that `%LOCALAPPDATA%\WoobiesMissionControl` is writable by the current
   Windows account.
-- Stop duplicate old Dashboard feeds before starting the v0.4.1 feed.
+- Stop duplicate old Dashboard feeds before starting the v0.4.2 feed.
 - Keep the planner backup files if recovery is reported; do not replace them
   with browser-local data from an older development build.
+
+## A vessel action is rejected
+
+Select the vessel again after docking, reconnecting, changing scenes, or any
+other event that may replace its kRPC object identity. Mission Control
+intentionally rejects actions against stale vessel detail. Termination also
+requires `WoobiesControlStats 0.2.3`; recovery remains governed by KSP's stock
+recoverability rule.
 
 ## Create KSP node does nothing
 

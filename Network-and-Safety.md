@@ -2,7 +2,7 @@
 
 ## Local dashboard
 
-Version 0.4.1 serves its compiled browser files and WebSocket telemetry from
+Version 0.4.2 serves its compiled browser files and WebSocket telemetry from
 `127.0.0.1:8090` by default. Both the interface and telemetry remain on the
 local computer.
 
@@ -12,11 +12,16 @@ interface or expose port `8090` to an untrusted network.
 
 ## KSP write boundary
 
-Telemetry, alarms, Notes, Mission Control, and planner calculations are
-read-only. The dashboard does not select vessels, edit notes or alarms, execute
-maneuver nodes, warp, steer, stage, or change throttle.
+Telemetry, alarms, Notes, and planner calculations remain read-only. Mission
+Control exposes separate guarded commands to switch to the selected vessel,
+edit its name or Tracking Station type, recover it when KSP permits, or
+terminate it after destructive confirmation. Terminating a crewed vessel names
+every Kerbal who would be killed before confirmation.
 
-Transfer-node creation is the one direct KSP write available from the browser:
+Mission Control does not execute burns, warp, steer, stage, change throttle, or
+edit Notes and alarms.
+
+Maneuver-node creation is also available as a separately guarded KSP write:
 
 1. it is available only for a compatible saved transfer assigned to the active
    craft;

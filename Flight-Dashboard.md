@@ -1,6 +1,6 @@
 # Flight Dashboard
 
-> Applies to Woobie's Mission Control v0.4.1.
+> Applies to Woobie's Mission Control v0.4.2.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.0/docs/images/v0.4.0/flight-dashboard-mission-planning.png">

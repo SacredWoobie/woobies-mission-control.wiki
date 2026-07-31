@@ -1,21 +1,26 @@
 # Mission Control Overview
 
-> Applies to Woobie's Mission Control v0.4.1.
+> Applies to Woobie's Mission Control v0.4.2.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.0/docs/images/v0.4.0/space-center-overview.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.0/docs/images/v0.4.0/space-center-overview.png" width="900" alt="Woobie's Mission Control v0.4.0 Space Center overview">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.2/docs/images/v0.4.2/space-center-overview.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.2/docs/images/v0.4.2/space-center-overview.png" width="900" alt="Woobie's Mission Control v0.4.2 Space Center overview">
   </a>
 </p>
 
-Space Center and Tracking Station scenes show a read-only program overview. Economy fields automatically follow the current save mode, so Science or Sandbox saves do not reserve empty space for unavailable career values.
+Space Center and Tracking Station scenes show a program overview with guarded
+actions for the selected vessel. Economy fields automatically follow the
+current save mode, so Science or Sandbox saves do not reserve empty space for
+unavailable career values.
 
 ## Transfer windows
 
 The interplanetary window board uses the live game's body catalog and MechJeb
-transfer planner. Refreshing it calculates the next ideal departure to each
-eligible destination without changing the active vessel or creating a maneuver.
-Supported planet packs appear automatically.
+transfer planner. A pristine empty board calculates automatically after
+MechJeb becomes available. It waits rather than taking over an existing
+transfer-planning job, and its header control can refresh or cancel the current
+calculation. Calculating windows does not change the active vessel or create a
+maneuver. Supported planet packs appear automatically.
 
 The board is intended for program-level scheduling. Open the Delta-V planner
 when you need a saved multi-leg mission or a selectable porkchop plot.
@@ -45,9 +50,34 @@ Search, filter by sphere of influence, and sort by name, type, mission elapsed t
 
 EVAs, flags, space objects, unknown objects, sites, and other non-craft categories are intentionally omitted.
 
+Selecting a vessel opens its orbit detail by kRPC object ID rather than relying
+on the vessel name; two craft with the same name remain distinct. The detail
+can show apoapsis, periapsis, inclination, period, and eccentricity when KSP
+supplies them.
+
+## Guarded vessel actions
+
+- **Switch to Vessel** makes the selected tracked craft active after its exact
+  object identity is revalidated.
+- **Edit Vessel** changes the name, Tracking Station type, or both. The modal
+  offers the nine normal craft types and keeps the rest of the dashboard
+  visible but inert until Save or Cancel.
+- **Recover Vessel** appears only when KSP's stock recoverability rule permits
+  recovery and uses KSP's normal recovery path.
+- **Terminate Vessel** appears when recovery is unavailable. It requires
+  WoobiesControlStats `0.2.3`, a destructive confirmation, and a fresh identity,
+  recoverability, and crew check. If the craft is crewed, every Kerbal who would
+  be killed is named in the confirmation.
+
+Docking, scene changes, reconnects, or other identity changes can invalidate a
+pending action. Select the vessel again instead of retrying against stale
+detail.
+
 ## Astronaut roster
 
-Search and filter by assigned, available, or dead status; profession; and experience level. Sort by name, status, job, level, experience, or flight count. Fallen Kerbonauts receive a subtle honor star.
+Search and filter by assigned, available, or dead status; profession; and
+experience level. Sort by name, status, job, level, assignment, or flight count.
+Fallen Kerbonauts receive a subtle honor star.
 
 ## Upcoming alarms
 

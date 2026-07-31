@@ -1,6 +1,6 @@
 # Mods and Compatibility
 
-> This is the v0.4.1 acceptance matrix. Other versions may work, but have not
+> This is the v0.4.2 acceptance matrix. Other versions may work, but have not
 > necessarily received equivalent testing.
 
 ## Required setup
@@ -19,7 +19,7 @@ way to install KSP mods and their dependencies.
 
 ## Accepted versions
 
-| Software or mod | v0.4.1 accepted version/status |
+| Software or mod | v0.4.2 accepted version/status |
 | --- | --- |
 | Kerbal Space Program 1 | `1.12.5` |
 | [Python](https://www.python.org/downloads/windows/) | `3.14` |
@@ -28,7 +28,7 @@ way to install KSP mods and their dependencies.
 | Python `websockets` | `16.0` |
 | Python `pyserial` | `3.5`, ESP32 setup only |
 | [MechJeb 2](https://github.com/MuMech/MechJeb2) | `2.15.3.0` |
-| WoobiesControlStats | `0.2.1` |
+| WoobiesControlStats | `0.2.3` |
 | KRPC.StageStats | `0.2.7` |
 | KRPC.SystemHeat | `0.2.2` |
 | KRPC.WoobiesMechJeb | `0.8.6` |
@@ -62,7 +62,7 @@ scan is an informational preflight.
 
 Mission Control builds its planning catalog from the running game rather than a
 stock-only list. Stock and Outer Planets Mod body-catalog coverage from v0.4.0
-remains applicable to v0.4.1. Other correctly installed packs should appear
+remains applicable to v0.4.2. Other correctly installed packs should appear
 automatically, but may not have received the same route-by-route testing.
 
 ## Heat and alarm fallbacks

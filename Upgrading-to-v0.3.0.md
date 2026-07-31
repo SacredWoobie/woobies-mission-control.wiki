@@ -1,7 +1,7 @@
 # Upgrading to v0.3.0
 
 > Historical guide for the v0.3.0 release. Current users should follow
-> [Upgrading to v0.4.1](Upgrading-to-v0.4.1).
+> [Upgrading to v0.4.2](Upgrading-to-v0.4.2).
 
 v0.3.0 replaces the legacy HTML dashboard with the compiled React dashboard and changes the stock-game extension layout. Treat it as a fresh extracted package rather than copying new files over an older Dashboard folder.
 
