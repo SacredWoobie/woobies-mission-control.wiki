@@ -1,6 +1,6 @@
 # Woobie's Mission Control
 
-**Current release: [v0.4.0](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.4.0)**
+**Current release: [v0.4.1](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.4.1)**
 
 Woobie's Mission Control is a local browser dashboard and mission-planning
 workspace for Kerbal Space Program 1. It uses
@@ -18,14 +18,20 @@ dashboard from your computer at `http://127.0.0.1:8090/`.
 | If you want to... | Go to... |
 | --- | --- |
 | Install Mission Control for the first time | [Getting Started](Getting-Started) |
-| Move from an older release | [Upgrading to v0.4.0](Upgrading-to-v0.4.0) |
+| Move from an older release | [Upgrading to v0.4.1](Upgrading-to-v0.4.1) |
 | Plan a transfer or satellite constellation | [Mission Planning](Mission-Planning) |
 | Understand the launcher and DLL repair | [Launcher and Service Maintenance](Launcher-and-Service-Maintenance) |
 | Learn what each KSP scene displays | [Flight](Flight-Dashboard), [Mission Control](Mission-Control-Overview), or [VAB/SPH](VAB-and-SPH) |
 | Configure Notes or hidden panels | [Notes and Panel Customization](Notes-and-Panel-Customization) |
 | Diagnose a problem | [Troubleshooting](Troubleshooting) |
 
-## What v0.4.0 is for
+## What's new in v0.4.1
+
+Version 0.4.1 keeps the last confirmed same-craft VAB/SPH analysis visible
+while MechJeb recalculates, handles terminal decoupler-only stages, and
+publishes completed body, altitude, and Mach changes sooner.
+
+## What Mission Control is for
 
 - Build and save Delta-V or Resonant Orbit plans using the current game's body
   catalog.
@@ -51,9 +57,9 @@ trigger abort after its physical arm checks.
 
 ## Download
 
-- [Download Woobies-Mission-Control-v0.4.0.zip](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.0/Woobies-Mission-Control-v0.4.0.zip)
-- [Download the SHA-256 checksum](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.0/Woobies-Mission-Control-v0.4.0.zip.sha256)
-- [Read the v0.4.0 release notes](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.4.0)
+- [Download Woobies-Mission-Control-v0.4.1.zip](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.1/Woobies-Mission-Control-v0.4.1.zip)
+- [Download the SHA-256 checksum](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.1/Woobies-Mission-Control-v0.4.1.zip.sha256)
+- [Read the v0.4.1 release notes](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.4.1)
 
 This is an unofficial community project and is not affiliated with or endorsed
 by the developers or publishers of Kerbal Space Program or any supported mod.

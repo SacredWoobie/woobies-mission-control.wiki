@@ -1,6 +1,6 @@
 # Launcher and Service Maintenance
 
-> Applies to Woobie's Mission Control v0.4.0.
+> Applies to Woobie's Mission Control v0.4.1.
 
 ## What the launcher manages
 
@@ -28,10 +28,10 @@ An untested version is not automatically treated as broken. **Review fixes** exp
 
 ## Mission Control KSP services
 
-| Folder and DLL | v0.4.0 version | Purpose |
+| Folder and DLL | v0.4.1 version | Purpose |
 | --- | --- | --- |
 | `WoobiesControlStats/WoobiesControlStats.dll` | `0.2.1.0` | Complete roster, stored science, stock thermal extensions, and KAC bridge recovery |
-| `KRPC.StageStats/KRPC.StageStats.dll` | `0.2.5.0` | Flight/editor staging, TWR ranges, and VAB/SPH Craft Summary |
+| `KRPC.StageStats/KRPC.StageStats.dll` | `0.2.7.0` | Flight/editor staging, atomic MechJeb editor recalculation, TWR ranges, and VAB/SPH Craft Summary |
 | `KRPC.SystemHeat/KRPC.SystemHeat.dll` | `0.2.2.0` | System Heat and electrical-generation telemetry |
 | `KRPC.WoobiesMechJeb/KRPC.WoobiesMechJeb.dll` | `0.8.6.0` | MechJeb 2.15.3 staging and mission-transfer bridge |
 

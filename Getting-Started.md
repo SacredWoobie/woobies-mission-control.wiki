@@ -1,6 +1,6 @@
 # Getting Started
 
-> Applies to Woobie's Mission Control v0.4.0 on Windows.
+> Applies to Woobie's Mission Control v0.4.1 on Windows.
 
 ## Before you start
 
@@ -37,7 +37,7 @@ Without System Heat, Heat Management falls back to stock per-part thermal
 telemetry. Missing optional integrations do not prevent unrelated panels from
 working.
 
-Mission Control v0.4.0 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
+Mission Control v0.4.1 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
 install the older upstream `GameData\kRPC\KRPC.MechJeb.dll` beside it; the
 launcher backs up and removes that superseded copy during service repair.
 
@@ -59,7 +59,7 @@ The release also includes the compiled dashboard and four Mission Control kRPC
 services:
 
 - WoobiesControlStats `0.2.1`;
-- KRPC.StageStats `0.2.5`;
+- KRPC.StageStats `0.2.7`;
 - KRPC.SystemHeat `0.2.2`;
 - KRPC.WoobiesMechJeb `0.8.6`.
 
@@ -69,7 +69,7 @@ are not required by an end user.
 
 ## Install
 
-1. [Download the v0.4.0 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.0/Woobies-Mission-Control-v0.4.0.zip).
+1. [Download the v0.4.1 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.1/Woobies-Mission-Control-v0.4.1.zip).
 2. Extract the complete archive. Keep the top-level `Dashboard` and `GameData`
    folders together.
 3. Open `Dashboard` and run `Start KSP Dashboard.bat`.

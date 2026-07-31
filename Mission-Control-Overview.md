@@ -1,6 +1,6 @@
 # Mission Control Overview
 
-> Applies to Woobie's Mission Control v0.4.0.
+> Applies to Woobie's Mission Control v0.4.1.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.0/docs/images/v0.4.0/space-center-overview.png">

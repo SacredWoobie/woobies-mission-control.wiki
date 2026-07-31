@@ -2,7 +2,7 @@
 
 ## Local dashboard
 
-Version 0.4.0 serves its compiled browser files and WebSocket telemetry from
+Version 0.4.1 serves its compiled browser files and WebSocket telemetry from
 `127.0.0.1:8090` by default. Both the interface and telemetry remain on the
 local computer.
 

@@ -3,7 +3,7 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Installation Options](Installation-Options)
-- [Upgrading to v0.4.0](Upgrading-to-v0.4.0)
+- [Upgrading to v0.4.1](Upgrading-to-v0.4.1)
 - [Launcher & Services](Launcher-and-Service-Maintenance)
 
 ### Dashboard
@@ -27,4 +27,4 @@
 
 ---
 
-[Download v0.4.0](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.4.0) · [Issues](https://github.com/SacredWoobie/woobies-mission-control/issues)
+[Download v0.4.1](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.4.1) · [Issues](https://github.com/SacredWoobie/woobies-mission-control/issues)

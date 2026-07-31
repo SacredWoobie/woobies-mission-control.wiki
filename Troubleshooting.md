@@ -20,7 +20,7 @@ Close and restart KSP, load the save again, and retest. Inspect `KSP.log` for as
 
 Older installations may contain superseded `KRPC.MissionOverview.dll`,
 `KRPC.VesselScience.dll`, or `GameData\kRPC\KRPC.MechJeb.dll` files. The
-v0.4.0 installer backs them up and removes them automatically.
+v0.4.1 installer backs them up and removes them automatically.
 
 ## Kerbal Alarm Clock says unavailable
 
@@ -44,6 +44,13 @@ Craft Summary comes from StageStats. Full staging simulation additionally
 requires MechJeb 2 `2.15.3.0` and `KRPC.WoobiesMechJeb 0.8.6`. Review the
 compatibility preflight and restart KSP after changing DLLs.
 
+## Editor staging remains on Recalculating
+
+Confirm MechJeb 2 `2.15.3.0`, `KRPC.StageStats 0.2.7`, and
+`KRPC.WoobiesMechJeb 0.8.6` are installed, then restart KSP. A terminal
+decoupler-only stage is valid and should appear with zero delta-v; it should
+not prevent earlier powered stages from publishing.
+
 ## Stock SAS reports Off
 
 Verify stock SAS is actually engaged and the vessel has SAS capability. When Smart A.S.S controls attitude, the tile intentionally reports **Smart A.S.S (MechJeb)** rather than stock SAS. Very brief stock-SAS toggles are filtered to avoid flicker.
@@ -51,7 +58,7 @@ Verify stock SAS is actually engaged and the vessel has SAS capability. When Sma
 ## Consumables show 0/0 for the current stage
 
 If vessel totals are correct but a stage row is not, use Install / Repair to
-confirm `KRPC.StageStats 0.2.5`, then restart KSP. Reverts and scene changes
+confirm `KRPC.StageStats 0.2.7`, then restart KSP. Reverts and scene changes
 should rebuild stage/resource snapshots; stale older service DLLs can prevent
 that lifecycle behavior.
 
@@ -60,14 +67,14 @@ that lifecycle behavior.
 - Confirm the dashboard footer says `PLANS · SHARED FILE`.
 - Check that `%LOCALAPPDATA%\WoobiesMissionControl` is writable by the current
   Windows account.
-- Stop duplicate old Dashboard feeds before starting the v0.4.0 feed.
+- Stop duplicate old Dashboard feeds before starting the v0.4.1 feed.
 - Keep the planner backup files if recovery is reported; do not replace them
   with browser-local data from an older development build.
 
 ## Create KSP node does nothing
 
 Reloading or reconnecting intentionally invalidates an uncommitted maneuver
-preview. The fixed v0.4.0 interface returns to **Check maneuver** instead of
+preview. The current interface returns to **Check maneuver** instead of
 offering creation against that stale preview. Run the check again, review the
 new active-orbit burn, then select **Create KSP node**.
 
