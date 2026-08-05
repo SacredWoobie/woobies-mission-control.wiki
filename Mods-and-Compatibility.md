@@ -1,6 +1,6 @@
 # Mods and Compatibility
 
-> This is the v0.4.2 acceptance matrix. Other versions may work, but have not
+> This is the v0.4.3 acceptance matrix. Other versions may work, but have not
 > necessarily received equivalent testing.
 
 ## Required setup
@@ -19,7 +19,7 @@ way to install KSP mods and their dependencies.
 
 ## Accepted versions
 
-| Software or mod | v0.4.2 accepted version/status |
+| Software or mod | v0.4.3 accepted version/status |
 | --- | --- |
 | Kerbal Space Program 1 | `1.12.5` |
 | [Python](https://www.python.org/downloads/windows/) | `3.14` |
@@ -28,14 +28,16 @@ way to install KSP mods and their dependencies.
 | Python `websockets` | `16.0` |
 | Python `pyserial` | `3.5`, ESP32 setup only |
 | [MechJeb 2](https://github.com/MuMech/MechJeb2) | `2.15.3.0` |
-| WoobiesControlStats | `0.2.3` |
+| WoobiesControlStats | `0.2.6` |
 | KRPC.StageStats | `0.2.7` |
-| KRPC.SystemHeat | `0.2.2` |
+| KRPC.SystemHeat | `0.2.9` |
 | KRPC.WoobiesMechJeb | `0.8.6` |
 | [System Heat](https://github.com/KSPModStewards/SystemHeat/releases/tag/0.9.1) | `0.9.1` |
 | [RemoteTech](https://github.com/RemoteTechnologiesGroup/RemoteTech) | Optional; exposed through kRPC `0.5.4` |
 | [Notes](https://github.com/zer0Kerbal/Notes/releases/tag/0.17.0.0-adoption) | Optional; tested with `0.17.0.0` |
 | [Kerbal Alarm Clock Updated](https://github.com/linuxgurugamer/KerbalAlarmClock/releases/tag/3.14.2.7) | Optional; tested with `3.14.2.7` |
+| [Near Future Solar](https://github.com/post-kerbin-mining-corporation/NearFutureSolar) | Optional; curved arrays using `ModuleCurvedSolarPanel` are supported |
+| [Far Future Technologies](https://github.com/post-kerbin-mining-corporation/FarFutureTechnologies) | Optional; fusion reactor telemetry, shared-fuel life, startup charge, and controls |
 
 `KRPC.WoobiesMechJeb` is included with Mission Control. It replaces the older
 upstream `KRPC.MechJeb.dll` and targets MechJeb 2 `2.15.3.0`. Do not install
@@ -47,10 +49,12 @@ than assuming they are broken.
 | Integration | What it enables |
 | --- | --- |
 | MechJeb 2 + KRPC.WoobiesMechJeb | Stage analysis, Smart A.S.S status, transfer windows, porkchop plots, and maneuver preview |
-| System Heat | Heat-loop generation, rejection, net load, components, and temperature in kW |
+| System Heat | Heat-loop generation, rejection, net load, components, temperature, and guarded radiator controls in kW |
 | No System Heat | Automatic stock per-part temperature and heat-flux monitoring in W |
-| [Near Future Electrical](https://github.com/post-kerbin-mining-corporation/NearFutureElectrical) and related producers | Reactor, solar, RTG, alternator, and fuel-cell output details |
-| RemoteTech | Signal delay through base kRPC |
+| [Near Future Electrical](https://github.com/post-kerbin-mining-corporation/NearFutureElectrical) and related producers | Reactor, RTG, alternator, fuel-cell, and related output details |
+| Near Future Solar and other `ModuleCurvedSolarPanel` parts | Curved-panel generation and solar exposure alongside stock panels |
+| Far Future Technologies | Fusion output, throttle, temperature, limiting-fuel life, startup charge, and native controls |
+| RemoteTech | Signal delay when RemoteTech is the active communications provider |
 | Notes | Read-only note browser and pinned Flight note |
 | Kerbal Alarm Clock Updated | KAC alarms merged with stock alarms |
 
@@ -62,7 +66,7 @@ scan is an informational preflight.
 
 Mission Control builds its planning catalog from the running game rather than a
 stock-only list. Stock and Outer Planets Mod body-catalog coverage from v0.4.0
-remains applicable to v0.4.2. Other correctly installed packs should appear
+remains applicable to v0.4.3. Other correctly installed packs should appear
 automatically, but may not have received the same route-by-route testing.
 
 ## Heat and alarm fallbacks

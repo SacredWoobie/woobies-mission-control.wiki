@@ -1,6 +1,6 @@
 # Launcher and Service Maintenance
 
-> Applies to Woobie's Mission Control v0.4.2.
+> Applies to Woobie's Mission Control v0.4.3.
 
 ## What the launcher manages
 
@@ -28,11 +28,11 @@ An untested version is not automatically treated as broken. **Review fixes** exp
 
 ## Mission Control KSP services
 
-| Folder and DLL | v0.4.2 version | Purpose |
+| Folder and DLL | v0.4.3 version | Purpose |
 | --- | --- | --- |
-| `WoobiesControlStats/WoobiesControlStats.dll` | `0.2.3.0` | Complete roster, stored science, stock thermal extensions, KAC bridge recovery, and guarded vessel termination |
+| `WoobiesControlStats/WoobiesControlStats.dll` | `0.2.6.0` | Complete roster, research-lab telemetry and controls, stored science, stock thermal extensions, KAC/stock alarms, and guarded vessel actions |
 | `KRPC.StageStats/KRPC.StageStats.dll` | `0.2.7.0` | Flight/editor staging, atomic MechJeb editor recalculation, TWR ranges, and VAB/SPH Craft Summary |
-| `KRPC.SystemHeat/KRPC.SystemHeat.dll` | `0.2.2.0` | System Heat and electrical-generation telemetry |
+| `KRPC.SystemHeat/KRPC.SystemHeat.dll` | `0.2.9.0` | System Heat, fission/fusion reactor telemetry and controls, and guarded radiator-loop controls |
 | `KRPC.WoobiesMechJeb/KRPC.WoobiesMechJeb.dll` | `0.8.6.0` | MechJeb 2.15.3 staging and mission-transfer bridge |
 
 Green means an installed DLL exactly matches the packaged repair copy. Amber can indicate a current installed version for which this package has no matching repair copy. Missing, outdated, mismatched, or unverifiable changed DLLs appear in red.

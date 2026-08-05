@@ -1,6 +1,6 @@
 # VAB and SPH
 
-> Applies to Woobie's Mission Control v0.4.2.
+> Applies to Woobie's Mission Control v0.4.3.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.0/docs/images/v0.4.0/editor-vab-mission-plan.png">

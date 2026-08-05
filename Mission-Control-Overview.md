@@ -1,6 +1,6 @@
 # Mission Control Overview
 
-> Applies to Woobie's Mission Control v0.4.2.
+> Applies to Woobie's Mission Control v0.4.3.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.2/docs/images/v0.4.2/space-center-overview.png">
@@ -65,7 +65,7 @@ supplies them.
 - **Recover Vessel** appears only when KSP's stock recoverability rule permits
   recovery and uses KSP's normal recovery path.
 - **Terminate Vessel** appears when recovery is unavailable. It requires
-  WoobiesControlStats `0.2.3`, a destructive confirmation, and a fresh identity,
+  the packaged WoobiesControlStats `0.2.6`, a destructive confirmation, and a fresh identity,
   recoverability, and crew check. If the craft is crewed, every Kerbal who would
   be killed is named in the confirmation.
 
