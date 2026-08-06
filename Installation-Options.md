@@ -1,6 +1,6 @@
 # Installation Options
 
-> Applies to Woobie's Mission Control v0.4.3.
+> Applies to Woobie's Mission Control v0.4.4.
 
 The first run of `Start KSP Dashboard.bat` offers four choices. Use Up/Down and Enter, or type the option number and press Enter.
 
@@ -30,8 +30,9 @@ Keep the extracted package intact:
 - `GameData` contains the four allowlisted Mission Control KSP services the launcher can install or repair.
 - `QUICKSTART.txt`, `README.md`, and `CHANGELOG.md` are offline references.
 
-Do not move the whole Dashboard folder into KSP's `GameData`. Only the four
-packaged service folders belong there.
+Do not extract or move the complete Mission Control release beneath KSP's
+`GameData`. Only the four service folders inside the package's `GameData`
+folder belong there; the launcher's **Install / Repair** action manages them.
 
 ## Interrupted setup
 

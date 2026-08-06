@@ -1,6 +1,6 @@
 # Woobie's Mission Control
 
-**Current release: [v0.4.3](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.4.3)**
+**Current release: [v0.4.4](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.4.4)**
 
 Woobie's Mission Control is a local browser dashboard and mission-planning
 workspace for Kerbal Space Program 1. It uses
@@ -8,8 +8,8 @@ workspace for Kerbal Space Program 1. It uses
 dashboard from your computer at `http://127.0.0.1:8090/`.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.3/docs/images/v0.4.3/flight-dashboard-mission-planning.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.3/docs/images/v0.4.3/flight-dashboard-mission-planning.png" width="900" alt="Woobie's Mission Control v0.4.3 Flight systems and science dashboard">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.4/docs/images/v0.4.4/launcher-scroll.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.4/docs/images/v0.4.4/launcher-scroll.png" width="900" alt="Woobie's Mission Control v0.4.4 launcher with independently scrollable controls and Mission Log">
   </a>
 </p>
 
@@ -18,26 +18,23 @@ dashboard from your computer at `http://127.0.0.1:8090/`.
 | If you want to... | Go to... |
 | --- | --- |
 | Install Mission Control for the first time | [Getting Started](Getting-Started) |
-| Move from an older release | [Upgrading to v0.4.3](Upgrading-to-v0.4.3) |
+| Move from an older release | [Upgrading to v0.4.4](Upgrading-to-v0.4.4) |
 | Plan a transfer or satellite constellation | [Mission Planning](Mission-Planning) |
 | Understand the launcher and DLL repair | [Launcher and Service Maintenance](Launcher-and-Service-Maintenance) |
 | Learn what each KSP scene displays | [Flight](Flight-Dashboard), [Mission Control](Mission-Control-Overview), or [VAB/SPH](VAB-and-SPH) |
 | Configure Notes or hidden panels | [Notes and Panel Customization](Notes-and-Panel-Customization) |
 | Diagnose a problem | [Troubleshooting](Troubleshooting) |
 
-## What's new in v0.4.3
+## What's new in v0.4.4
 
-Version 0.4.3 adds Flight science-lab operations, fusion and fission reactor
-telemetry and controls, and guarded System Heat radiator-loop controls. The
-dashboard understands Near Future curved solar panels, accounts for shared
-fusion fuels when estimating reactor life, and distinguishes active
-non-retractable radiators from unavailable controls.
+Version 0.4.4 keeps every launcher control reachable on laptop-height displays.
+The update header remains fixed, operational controls scroll together, and the
+Mission Log keeps its own independently resizable scrolling area.
 
-Current-stage consumables now fall back to StageStats when stock kRPC cannot
-identify the active stage. Flight also gains more resilient electricity-source
-accounting, faster initial linking, long-duration time columns, a collapsible
-transfer-readiness section, and targeted docking and surface-start planning
-corrections.
+The launcher also recognizes when the complete Mission Control release was
+extracted below KSP's `GameData`. Instead of presenting its packaged service
+DLLs as unexplained duplicates, it directs the user to move the complete
+release folder outside `GameData`.
 
 ## What Mission Control is for
 
@@ -66,9 +63,9 @@ trigger abort after its physical arm checks.
 
 ## Download
 
-- [Download Woobies-Mission-Control-v0.4.3.zip](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.3/Woobies-Mission-Control-v0.4.3.zip)
-- [Download the SHA-256 checksum](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.3/Woobies-Mission-Control-v0.4.3.zip.sha256)
-- [Read the v0.4.3 release notes](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.4.3)
+- [Download Woobies-Mission-Control-v0.4.4.zip](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.4/Woobies-Mission-Control-v0.4.4.zip)
+- [Download the SHA-256 checksum](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.4/Woobies-Mission-Control-v0.4.4.zip.sha256)
+- [Read the v0.4.4 release notes](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.4.4)
 
 This is an unofficial community project and is not affiliated with or endorsed
 by the developers or publishers of Kerbal Space Program or any supported mod.

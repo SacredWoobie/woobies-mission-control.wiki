@@ -1,6 +1,6 @@
 # Getting Started
 
-> Applies to Woobie's Mission Control v0.4.3 on Windows.
+> Applies to Woobie's Mission Control v0.4.4 on Windows.
 
 ## Before you start
 
@@ -39,7 +39,7 @@ Without System Heat, Heat Management falls back to stock per-part thermal
 telemetry. Missing optional integrations do not prevent unrelated panels from
 working.
 
-Mission Control v0.4.3 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
+Mission Control v0.4.4 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
 install the older upstream `GameData\kRPC\KRPC.MechJeb.dll` beside it; the
 launcher backs up and removes that superseded copy during service repair.
 
@@ -71,9 +71,9 @@ are not required by an end user.
 
 ## Install
 
-1. [Download the v0.4.3 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.3/Woobies-Mission-Control-v0.4.3.zip).
-2. Extract the complete archive. Keep the top-level `Dashboard` and `GameData`
-   folders together.
+1. [Download the v0.4.4 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.4.4/Woobies-Mission-Control-v0.4.4.zip).
+2. Extract the complete archive into a writable folder outside KSP's
+   `GameData`. Keep the top-level `Dashboard` and `GameData` folders together.
 3. Open `Dashboard` and run `Start KSP Dashboard.bat`.
 4. Choose Dashboard + ESP32, Dashboard only, ESP32 only, or Exit. See
    [Installation Options](Installation-Options).

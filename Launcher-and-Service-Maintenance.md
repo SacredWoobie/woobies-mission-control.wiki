@@ -1,6 +1,6 @@
 # Launcher and Service Maintenance
 
-> Applies to Woobie's Mission Control v0.4.3.
+> Applies to Woobie's Mission Control v0.4.4.
 
 ## What the launcher manages
 
@@ -26,9 +26,15 @@ Select the main KSP folder that contains `GameData`. The launcher checks:
 
 An untested version is not automatically treated as broken. **Review fixes** explains the observed value, the accepted or required value, and a suggested correction.
 
+If the launcher detects that the complete Mission Control release is itself
+inside the selected KSP installation's `GameData`, it identifies that placement
+as the likely source of packaged-DLL duplicates and directs you to move the
+complete release folder outside `GameData`. Other duplicate or misplaced DLLs
+are still reported normally.
+
 ## Mission Control KSP services
 
-| Folder and DLL | v0.4.3 version | Purpose |
+| Folder and DLL | v0.4.4 version | Purpose |
 | --- | --- | --- |
 | `WoobiesControlStats/WoobiesControlStats.dll` | `0.2.6.0` | Complete roster, research-lab telemetry and controls, stored science, stock thermal extensions, KAC/stock alarms, and guarded vessel actions |
 | `KRPC.StageStats/KRPC.StageStats.dll` | `0.2.7.0` | Flight/editor staging, atomic MechJeb editor recalculation, TWR ranges, and VAB/SPH Craft Summary |
