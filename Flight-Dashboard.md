@@ -1,119 +1,111 @@
 # Flight Dashboard
 
-> Applies to Woobie's Mission Control v0.4.4.
+> Applies to Woobie's Mission Control v0.5.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.3/docs/images/v0.4.3/flight-dashboard-mission-planning.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.3/docs/images/v0.4.3/flight-dashboard-mission-planning.png" width="900" alt="Woobie's Mission Control v0.4.3 Flight dashboard with science and systems controls">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/flight-monitor.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/flight-monitor.png" width="900" alt="Woobie's Mission Control v0.5.0 Flight Monitor workspace">
   </a>
 </p>
 
-The Flight view keeps the active vessel's important telemetry and assigned
-mission plan visible on a second display. Most data is read-only. The dashboard
-can create one explicitly previewed transfer node; executing that node and all
-other flight actions remain in KSP.
+Flight keeps core vessel state visible beside one of two operational
+workspaces. Most data is read-only. Mission Control can clear the currently
+revalidated target and create one separately confirmed maneuver node; executing
+burns, steering, staging, throttle, and every other flight action remain in KSP.
 
-## Panels
+## Persistent vessel state
 
-| Panel | Information |
+- **Ascension** — telemetry-projected spherical navball, heading, pitch, roll,
+  SAS source and mode, throttle/thrust state, altitude, orbit, and speeds.
+- **Consumables** — authoritative vessel-total stock and mod resources. Missing
+  or incomplete polls are shown as unavailable rather than stale current data.
+- **Staging Analysis** — atmospheric/vacuum delta-v, live TWR, burn time, and
+  per-stage results. Large vehicles group distant powered stages behind an
+  expandable range while keeping the active and nearby stages visible.
+
+The navball projects the live attitude onto a clipped blue/ochre sphere with a
+true horizon, curved coordinates, heading-aware cardinals, and KSP-style
+aircraft marker. It is an instrument rather than a decorative image.
+
+## Monitor workspace
+
+| Panel | Information and actions |
 | --- | --- |
-| Time & Comms | Universal time, mission elapsed time, link state, and optional RemoteTech delay |
-| Ascension | Navball, heading, pitch, roll, SAS source/mode, throttle, altitude, orbit, speeds, and sparklines |
-| Consumables | Vessel-total and current-stage resources using shared resource colors |
-| Heat Management | System Heat loops and guarded radiator controls in kW, or automatic stock part-temperature and heat-flux monitoring in W |
-| Electricity | Total output plus reactor, solar, RTG, alternator, fuel-cell, and other contributors; reactor status and controls when supported |
-| Science | Recoverable/transmittable experiments plus actionable onboard research-lab status, controls, and alarms |
-| Staging Analysis | Atmospheric or vacuum delta-v, TWR, burn time, and per-stage results |
-| Mission Plan | Remaining budget, craft reserve, mission steps, and transfer readiness for the assigned craft |
-| Target | Target orbit, distance, relative velocity, and docking alignment when available |
-| Pinned note | One optional read-only note selected from the Notes drawer |
+| Electricity | Total generation and reactor, solar, RTG, alternator, fuel-cell, and other contributors; guarded reactor controls when supported |
+| Heat Management | System Heat loops and guarded radiator controls in kW, or stock part-temperature and heat-flux monitoring in W |
+| Science | Recoverable/transmittable experiments, research-lab state and controls, and optional capacity alarms |
+| Target | Target orbit, distance, relative velocity, docking alignment, and a guarded **UNSET TARGET** action |
 
-## Ascension and SAS
+Electricity's **Reactors** row opens detail inside the same bounded panel and
+returns focus to the row when closed. Heat loop detail behaves as an accordion,
+and long reactor or loop collections scroll inside their panel.
 
-The navball uses the familiar blue sky and ochre ground treatment. Sparklines fill their available chart width and begin accumulating from the moment the feed connects.
+Science's experiment detail likewise replaces the bounded lab-data region
+without changing the surrounding layout. Lab controls invoke the matching stock
+PAW actions; transmitting lab science never transmits experiments stored as
+research data.
 
-The gray SAS tile reports:
+## Plan workspace
 
-- **SAS** when stock SAS is active;
-- **Smart A.S.S (MechJeb)** when MechJeb controls attitude;
-- **Off** when neither source is active.
+Pinned Delta-V plans, Resonant Orbit plans, and mission notes appear in **PLAN**.
+The workspace remains empty until one of those items is assigned or pinned.
 
-When Smart A.S.S is active, KSP can briefly toggle stock SAS before MechJeb takes control again. The dashboard filters that transient state rather than flashing the wrong source.
+Mission steps are checked off by the player. For a saved MechJeb departure,
+**Check maneuver** compares the plan with the current active orbit. **Create KSP
+node** appears only after that fresh preview passes its readiness checks. A
+reload, reconnect, vessel change, or recalculation invalidates the preview and
+requires another check. Mission Control creates exactly one node and never
+executes the burn.
 
-## Staging mode
+<p align="center">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/flight-plan-workspace.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/flight-plan-workspace.png" width="900" alt="Woobie's Mission Control v0.5.0 Flight Plan workspace">
+  </a>
+</p>
 
-Use **VAC** or **ATMO** in Staging Analysis. The active choice is blue and applies to summary and per-stage values. Atmospheric results depend on the current flight conditions; vacuum results show the vacuum simulation.
+See [Mission Planning](Mission-Planning) for the complete planning and maneuver
+workflow.
 
-Each stage shows its KSP stage number, start-to-burnout TWR range, and estimated
-burn time. The summary uses the active vessel and current reference body.
+## Master Caution
 
-## Electricity and reactors
+The permanent HEAT, REACTOR, COMMS, and POWER indicators summarize actionable
+vessel-wide conditions:
 
-Electricity reconciles total generation with reactor, solar, RTG, alternator,
-fuel-cell, and other sources. Stock solar modules and
-`ModuleCurvedSolarPanel` arrays are included, covering Near Future Solar curved
-panels. Rapid reactor changes are sampled defensively so they do not appear as
-a transient `Other` source.
+- a new active condition is red and lights Master Caution;
+- acknowledging an active condition changes it to amber;
+- a cleared condition rearms for a later episode;
+- dashboard-feed interruptions remain in diagnostic history without lighting
+  Master Caution.
 
-Reactor Detail supports stock-compatible fission reactors and Far Future
-Technologies fusion reactors. It can show output, throttle, temperature,
-fission integrity, fusion startup-charge progress, and remaining life based on
-the limiting shared fuel. Each reactor uses stable part identity and a
-context-sensitive native control: fission start/stop, or fusion charge, start,
-and stop according to its current phase.
+The acknowledgement/history drawer is keyboard accessible. Source-backed
+unavailable and not-applicable states remain distinct from a valid healthy
+reading.
 
-## Heat-loop controls
+## SAS and throttle sources
 
-For System Heat loops, **ACTIVATE** starts and extends every registered
-radiator. When every controllable radiator is online, **DEACTIVATE** retracts
-and stops the set. Commands revalidate the active vessel, loop, exact radiator
-membership, and aggregate action before calling KSP.
+The SAS strip reports stock SAS, MechJeb Smart A.S.S, or Off. Brief stock-SAS
+toggles during a MechJeb handoff are filtered to avoid a false source flash.
 
-An online radiator set whose parts expose no native retract or shutdown action
-is labeled **NON-RETRACTABLE**. It is still cooling normally; the label explains
-why the dashboard cannot offer a button. Older System Heat services and stock
-thermal fallback remain display-only.
+The throttle readout normally follows KSP's vessel control. For mod-controlled
+engines that produce thrust while that stock control remains zero, the dashboard
+uses limiter-adjusted current versus available thrust as a source-backed
+fallback instead of incorrectly reporting idle thrust.
 
-## Science laboratories
+## Panel and utility behavior
 
-The Science panel always summarizes recoverable experiments. If the vessel has
-research labs, each lab adds stored-data and science capacity, crew and
-scientist readiness, current production, and a decay-aware time-to-full
-estimate. Vessels without a lab omit this non-actionable section.
+Ascension, Consumables, and Staging Analysis remain persistently expanded.
+Monitor and Plan panels collapse in place, retaining useful status and native
+controls; restoring one automatically selects its owning workspace. **Rebalance**
+recomputes the current workspace's lane placement without remounting its panels.
 
-Lab controls invoke the matching stock PAW actions. **Start Research** and
-**Stop Research** control the selected converter; **Transmit Science** sends
-only accumulated lab science and never the experiments stored as research
-data. One-shot capacity alarms support saved 30- or 60-minute lead defaults,
-preferring Kerbal Alarm Clock and falling back to KSP's stock alarm manager.
-
-## Mission progress
-
-An assigned Delta-V or Resonant Orbit plan appears as a normal Flight panel.
-Mission steps are checked off by the player; Mission Control does not infer that
-a burn or deployment is complete merely because time has passed.
-
-The transfer-readiness header remains visible when its details are collapsed.
-Select the arrow beside the live READY/HOLD state to show or hide the readiness
-checks without hiding the rest of the pinned plan.
-
-For a saved MechJeb departure, **Check maneuver** compares the planned transfer
-with the active parking orbit. **Create KSP node** appears only after a fresh
-preview passes the readiness checks. See [Mission Planning](Mission-Planning)
-for the complete workflow.
-
-## Panel collapse behavior
-
-Use a panel's hide control to collapse it. A compact instrument icon appears on the left rail; select that icon to restore the panel. Visibility choices persist in browser storage.
-
-The Flight restore icons represent the panel rather than using text: clock, navball, fuel gauge, thermometer, lightning bolt, flask, stylized delta-v, bullseye, notebook, and thumbtacked notebook.
-
-- Datalink starts collapsed after a successful connection.
-- Notes remains independently available below Datalink.
-- A pinned note, when present, is restored from the bottom of the Flight panel icon list.
+The utility rail opens Datalink, Notes, and planning tools. Datalink can refresh
+or disconnect only the dashboard WebSocket; it does not stop Python, kRPC, or
+KSP. Notes remains read-only and a pinned note appears in Plan.
 
 ## Responsive layout
 
-The dashboard uses the same telemetry in landscape and portrait. Landscape fills multiple columns across a normal 1080p monitor. Portrait reorganizes the panels into narrower columns and uses bounded internal scrolling for long content rather than allowing one list to stretch the entire page.
-
-See [Notes and Panel Customization](Notes-and-Panel-Customization) for Notes, pinning, favorites, and layout persistence.
+Wide screens place persistent vessel state beside the active workspace. Narrow
+landscape and portrait layouts stack or reduce lanes while retaining bounded
+internal scrolling for long tables and details. Keyboard tab selection supports
+Left/Right, Home, and End, and inactive workspaces leave the accessibility flow
+while preserving their mounted state.

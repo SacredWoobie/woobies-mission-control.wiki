@@ -20,7 +20,7 @@ Close and restart KSP, load the save again, and retest. Inspect `KSP.log` for as
 
 Older installations may contain superseded `KRPC.MissionOverview.dll`,
 `KRPC.VesselScience.dll`, or `GameData\kRPC\KRPC.MechJeb.dll` files. The
-v0.4.4 installer backs them up and removes them automatically.
+v0.5.0 installer backs them up and removes them automatically.
 
 ## Launcher reports packaged service DLLs as duplicate or misplaced
 
@@ -82,7 +82,7 @@ that lifecycle behavior.
 - Confirm the dashboard footer says `PLANS · SHARED FILE`.
 - Check that `%LOCALAPPDATA%\WoobiesMissionControl` is writable by the current
   Windows account.
-- Stop duplicate old Dashboard feeds before starting the v0.4.4 feed.
+- Stop duplicate old Dashboard feeds before starting the v0.5.0 feed.
 - Keep the planner backup files if recovery is reported; do not replace them
   with browser-local data from an older development build.
 

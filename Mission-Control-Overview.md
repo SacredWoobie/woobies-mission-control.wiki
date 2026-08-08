@@ -1,100 +1,106 @@
 # Mission Control Overview
 
-> Applies to Woobie's Mission Control v0.4.4.
+> Applies to Woobie's Mission Control v0.5.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.2/docs/images/v0.4.2/space-center-overview.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.4.2/docs/images/v0.4.2/space-center-overview.png" width="900" alt="Woobie's Mission Control v0.4.2 Space Center overview">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/space-center-overview.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/space-center-overview.png" width="900" alt="Woobie's Mission Control v0.5.0 Space Center overview">
   </a>
 </p>
 
-Space Center and Tracking Station scenes show a program overview with guarded
-actions for the selected vessel. Economy fields automatically follow the
-current save mode, so Science or Sandbox saves do not reserve empty space for
-unavailable career values.
+Space Center and Tracking Station scenes show one program-level dashboard with
+transfer windows, fleet, roster, alarms, contracts, and guarded actions for the
+selected vessel. Economy and contract fields follow the current save mode so
+Science and Sandbox saves do not reserve empty career-only space.
 
-## Transfer windows
+## Program status and transfer windows
+
+The header gives the most decision-relevant program status first: current game
+time, relevant economy values, and contract/fleet context supported by the
+current scene. Universal time is KSP's continuous numeric time, not a wall-clock
+date.
 
 The interplanetary window board uses the live game's body catalog and MechJeb
-transfer planner. A pristine empty board calculates automatically after
-MechJeb becomes available. It waits rather than taking over an existing
-transfer-planning job, and its header control can refresh or cancel the current
-calculation. Calculating windows does not change the active vessel or create a
-maneuver. Supported planet packs appear automatically.
-
-The board is intended for program-level scheduling. Open the Delta-V planner
-when you need a saved multi-leg mission or a selectable porkchop plot.
-
-## Program status
-
-- Current game time and universal time.
-- Funds, science, and reputation when relevant.
-- Active, offered, completed, and failed contract counts.
-- Active contract cards when contracts apply to the save.
-
-Universal time is KSP's continuous numeric time value and is shown with thousands separators. It is not a wall-clock date.
+transfer planner. A pristine board calculates automatically when MechJeb becomes
+available, but it will not take over an existing calculation. Refresh and cancel
+controls affect the board only; calculating windows never switches vessels or
+creates a maneuver. Supported planet packs appear from the running game.
 
 ## Active vessels
 
-Search, filter by sphere of influence, and sort by name, type, mission elapsed time, SOI, or status. Tracking Station-style type buttons can include or exclude several types at once:
+Tracked craft are grouped outward through the live solar hierarchy: the system
+primary first, then each planet with its moons immediately following. Body groups
+can be collapsed without hiding the rest of Mission Control.
 
-1. Debris — tracked but off by default
-2. Probes
-3. Rovers
-4. Landers
-5. Ships
-6. Stations
-7. Bases
-8. Planes
-9. Relays
+Search, type filters, and sphere-of-influence filters narrow the fleet while
+preserving source-backed counts. Normal craft categories include probes, rovers,
+landers, ships, stations, bases, planes, relays, and optional debris. Flags,
+EVAs, space objects, sites, and other non-craft categories remain omitted.
 
-EVAs, flags, space objects, unknown objects, sites, and other non-craft categories are intentionally omitted.
+Selecting a vessel opens a briefing keyed by kRPC object identity, so duplicate
+names remain distinct. When KSP supplies the fields, the briefing combines:
 
-Selecting a vessel opens its orbit detail by kRPC object ID rather than relying
-on the vessel name; two craft with the same name remain distinct. The detail
-can show apoapsis, periapsis, inclination, period, and eccentricity when KSP
-supplies them.
+- apoapsis, periapsis, inclination, period, and eccentricity;
+- roster-backed crew names and roles;
+- the next linked alarm or mission event;
+- three equal command positions for switch, edit, and recover/terminate.
 
-## Guarded vessel actions
+### Guarded vessel actions
 
-- **Switch to Vessel** makes the selected tracked craft active after its exact
-  object identity is revalidated.
-- **Edit Vessel** changes the name, Tracking Station type, or both. The modal
-  offers the nine normal craft types and keeps the rest of the dashboard
-  visible but inert until Save or Cancel.
-- **Recover Vessel** appears only when KSP's stock recoverability rule permits
+- **Switch to Vessel** revalidates the exact tracked craft before making it
+  active.
+- **Edit Vessel** revalidates identity before changing the name, Tracking
+  Station type, or both.
+- **Recover Vessel** appears only when KSP's stock recoverability rule allows
   recovery and uses KSP's normal recovery path.
 - **Terminate Vessel** appears when recovery is unavailable. It requires
-  the packaged WoobiesControlStats `0.2.6`, a destructive confirmation, and a fresh identity,
-  recoverability, and crew check. If the craft is crewed, every Kerbal who would
-  be killed is named in the confirmation.
+  WoobiesControlStats `0.2.6`, destructive confirmation, and fresh identity,
+  recoverability, and crew checks. Every Kerbal who would be killed is named.
 
-Docking, scene changes, reconnects, or other identity changes can invalidate a
-pending action. Select the vessel again instead of retrying against stale
+Docking, scene changes, reconnects, or vessel replacement can invalidate a
+pending action. Select the vessel again rather than retrying against stale
 detail.
 
 ## Astronaut roster
 
-Search and filter by assigned, available, or dead status; profession; and
-experience level. Sort by name, status, job, level, assignment, or flight count.
-Fallen Kerbonauts receive a subtle honor star.
+Roster-wide available, assigned, and lost totals remain visible in the header
+while search and filters change the readable table below. Filter by status,
+profession, and experience; sort by name, status, job, level, assignment, or
+flight count. Fallen Kerbonauts receive a subtle honor star.
 
 ## Upcoming alarms
 
-Stock alarms and Kerbal Alarm Clock Updated alarms are merged by universal time, sorted soonest first, and labeled by source. KAC's internal `Raw` alarm type is presented as **Date / Time**.
+Stock and Kerbal Alarm Clock Updated alarms remain separate from contracts.
+They are merged by universal time, sorted soonest first, labeled by source and
+type, and bounded by an internal scroll. KAC's internal `Raw` type is displayed
+as **Date / Time**. The integration is read-only.
 
-The integration is read-only. `WoobiesControlStats` contains a scene-safe bootstrap that attaches the KAC kRPC bridge after KAC's API becomes ready, avoiding the plugin load-order race seen in early development.
+## Active contracts
 
-## Refresh behavior
+The compact contract list shows status and due-date context. Selecting a
+contract promotes a focused reader into the full right column while retaining a
+persistent contract rail. The reader can include source-backed synopsis,
+objectives, collapsible flavor copy and technical conditions, due date, rewards,
+and notes when KSP exposes them.
 
-Mission Control deliberately does not scan every collection every telemetry frame:
+<p align="center">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/active-contract-focus.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/active-contract-focus.png" width="900" alt="Woobie's Mission Control v0.5.0 focused Active Contracts reader">
+  </a>
+</p>
 
-- current time remains lightweight and live;
-- economy, contracts, alarms, vessels, and roster use independent caches;
-- fleet polling slows from roughly 5 seconds toward 30 seconds as the tracked-object count grows.
+Use **BACK**, Escape, or an outside click to return to the compact dashboard.
+Focus returns to the selected contract, and directly switching contracts resets
+the reader to the top.
 
-Vessel and roster tables scroll internally. Landscape caps them so Upcoming Alarms stays in the first screenful; portrait allows taller table regions while retaining a maximum height.
+## Refresh and layout behavior
 
-## Collapse behavior
+Current time remains lightweight and live while economy, contracts, alarms,
+fleet, and roster use independent polling tiers. Fleet polling slows as tracked
+object count grows. Tables and long readers scroll internally so one collection
+does not stretch the whole dashboard.
 
-Active Vessels, Astronaut Roster, and Upcoming Alarms can collapse to rocket, suited-Kerbonaut, and alarm-clock icons on the left rail. The Woobie's Mission Control header, program totals, and contracts remain fixed.
+The five main overview surfaces—Transfer Windows, Active Vessels, Astronaut
+Roster, Upcoming Alarms, and Active Contracts—remain consistently available.
+They no longer hide into a restore rail. Portrait and short-landscape layouts
+reflow those same surfaces without changing their meaning.
