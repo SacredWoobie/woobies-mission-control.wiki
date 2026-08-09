@@ -1,10 +1,10 @@
 # Mission Control Overview
 
-> Applies to Woobie's Mission Control v0.5.0.
+> Applies to Woobie's Mission Control v0.5.1.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/space-center-overview.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/space-center-overview.png" width="900" alt="Woobie's Mission Control v0.5.0 Space Center overview">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.1/docs/images/v0.5.1/space-center-overview.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.1/docs/images/v0.5.1/space-center-overview.png" width="900" alt="Woobie's Mission Control v0.5.1 Space Center overview">
   </a>
 </p>
 
@@ -54,7 +54,7 @@ names remain distinct. When KSP supplies the fields, the briefing combines:
 - **Recover Vessel** appears only when KSP's stock recoverability rule allows
   recovery and uses KSP's normal recovery path.
 - **Terminate Vessel** appears when recovery is unavailable. It requires
-  WoobiesControlStats `0.2.6`, destructive confirmation, and fresh identity,
+  WoobiesControlStats `0.2.7`, destructive confirmation, and fresh identity,
   recoverability, and crew checks. Every Kerbal who would be killed is named.
 
 Docking, scene changes, reconnects, or vessel replacement can invalidate a
@@ -77,15 +77,18 @@ as **Date / Time**. The integration is read-only.
 
 ## Active contracts
 
-The compact contract list shows status and due-date context. Selecting a
-contract promotes a focused reader into the full right column while retaining a
-persistent contract rail. The reader can include source-backed synopsis,
-objectives, collapsible flavor copy and technical conditions, due date, rewards,
-and notes when KSP exposes them.
+The compact contract list shows status and, when available, a low-noise
+time-remaining countdown. It uses days and hours for longer spans, switches to
+minutes below one day, and omits the field entirely when the service cannot
+provide an authoritative deadline. Selecting a contract promotes a focused
+reader into the full right column while retaining a persistent contract rail.
+The reader can include source-backed synopsis, objectives, collapsible flavor
+copy and technical conditions, the absolute KSP due date and universal time,
+rewards, and notes when KSP exposes them.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/active-contract-focus.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.0/docs/images/v0.5.0/active-contract-focus.png" width="900" alt="Woobie's Mission Control v0.5.0 focused Active Contracts reader">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.1/docs/images/v0.5.1/active-contract-focus.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.1/docs/images/v0.5.1/active-contract-focus.png" width="900" alt="Woobie's Mission Control v0.5.1 focused Active Contracts reader with absolute due date">
   </a>
 </p>
 

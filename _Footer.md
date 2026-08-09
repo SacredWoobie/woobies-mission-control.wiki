@@ -1,1 +1,1 @@
-Woobie's Mission Control · Documentation for **v0.5.0** · [Release](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.5.0) · [Repository](https://github.com/SacredWoobie/woobies-mission-control)
+Woobie's Mission Control · Documentation for **v0.5.1** · [Release](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.5.1) · [Repository](https://github.com/SacredWoobie/woobies-mission-control)

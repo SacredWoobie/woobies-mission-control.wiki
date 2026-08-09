@@ -1,6 +1,6 @@
 # Launcher and Service Maintenance
 
-> Applies to Woobie's Mission Control v0.5.0.
+> Applies to Woobie's Mission Control v0.5.1.
 
 ## What the launcher manages
 
@@ -34,9 +34,9 @@ are still reported normally.
 
 ## Mission Control KSP services
 
-| Folder and DLL | v0.5.0 version | Purpose |
+| Folder and DLL | v0.5.1 version | Purpose |
 | --- | --- | --- |
-| `WoobiesControlStats/WoobiesControlStats.dll` | `0.2.6.0` | Complete roster, research-lab telemetry and controls, stored science, stock thermal extensions, KAC/stock alarms, and guarded vessel actions |
+| `WoobiesControlStats/WoobiesControlStats.dll` | `0.2.7.0` | Complete roster, research-lab telemetry and controls, stored science, stock thermal extensions, KAC/stock alarms, authoritative contract deadlines, and guarded vessel actions |
 | `KRPC.StageStats/KRPC.StageStats.dll` | `0.2.7.0` | Flight/editor staging, atomic MechJeb editor recalculation, TWR ranges, and VAB/SPH Craft Summary |
 | `KRPC.SystemHeat/KRPC.SystemHeat.dll` | `0.2.9.0` | System Heat, fission/fusion reactor telemetry and controls, and guarded radiator-loop controls |
 | `KRPC.WoobiesMechJeb/KRPC.WoobiesMechJeb.dll` | `0.8.6.0` | MechJeb 2.15.3 staging and mission-transfer bridge |
