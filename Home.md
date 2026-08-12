@@ -1,6 +1,6 @@
 # Woobie's Mission Control
 
-**Current release: [v0.6.0](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.6.0)**
+**Current release: [v0.6.1](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.6.1)**
 
 Woobie's Mission Control is a local browser dashboard and mission-planning
 workspace for Kerbal Space Program 1. It uses
@@ -8,8 +8,8 @@ workspace for Kerbal Space Program 1. It uses
 dashboard from your computer at `http://127.0.0.1:8090/`.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.0/docs/images/v0.6.0/flight-damage-monitor.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.0/docs/images/v0.6.0/flight-damage-monitor.png" width="900" alt="Woobie's Mission Control v0.6.0 Flight Monitor with the DAMAGE annunciator and focused broken-part report">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/flight-damage-monitor.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/flight-damage-monitor.png" width="900" alt="Woobie's Mission Control v0.6.1 Flight Monitor with the DAMAGE annunciator and focused broken-part report">
   </a>
 </p>
 
@@ -18,26 +18,25 @@ dashboard from your computer at `http://127.0.0.1:8090/`.
 | If you want to... | Go to... |
 | --- | --- |
 | Install Mission Control for the first time | [Getting Started](Getting-Started) |
-| Move from an older release | [Upgrading to v0.6.0](Upgrading-to-v0.6.0) |
+| Move from an older release | [Upgrading to v0.6.1](Upgrading-to-v0.6.1) |
 | Plan a transfer or satellite constellation | [Mission Planning](Mission-Planning) |
 | Understand the launcher and DLL repair | [Launcher and Service Maintenance](Launcher-and-Service-Maintenance) |
 | Learn what each KSP scene displays | [Flight](Flight-Dashboard), [Mission Control](Mission-Control-Overview), or [VAB/SPH](VAB-and-SPH) |
 | Configure Notes or dashboard panels | [Notes and Panel Customization](Notes-and-Panel-Customization) |
 | Diagnose a problem | [Troubleshooting](Troubleshooting) |
 
-## What's new in v0.6.0
+## What's new in v0.6.1
 
-- Updated the dashboard and control-pad runtime for kRPC 0.6.0 and its required
-  Python protobuf runtime.
-- Substantially reduced recurring Flight telemetry work with bounded packed
-  snapshots, shared per-cycle context, lifecycle-aware cadence, and preserved
-  same-cycle fallbacks for older or unavailable services.
-- Added save-persistent unexpected part-loss history that stays quiet for
-  normal staging, docking, clamps, fairings, and EVA construction.
-- Added authoritative broken-part monitoring through Master Warning and the
-  DAMAGE annunciator, with a focused report for affected part groups.
-- Preserved RemoteTech and Smart A.S.S authority, maneuver confirmation safety,
-  and the boundary that Mission Control never flies or executes the vessel.
+- Added an explicitly confirmed managed-runtime updater for future releases.
+- Requires stable immutable GitHub releases and verifies both GitHub's SHA-256
+  digest and the published checksum before staging an update.
+- Uses an external transactional helper with complete component shutdown,
+  backup, rollback, restart acknowledgement, and next-launch recovery.
+- Preserves package-local environments, settings, logs, planner data, and
+  unknown files, and never writes the selected live KSP `GameData` folder.
+- Keeps the v0.6.0 dashboard behavior, kRPC 0.6.0 runtime, and four-service set
+  unchanged. Existing v0.6.0 users install this first updater-capable release
+  once through the normal full ZIP.
 
 ## What Mission Control is for
 
@@ -66,9 +65,9 @@ trigger abort after its physical arm checks.
 
 ## Download
 
-- [Download Woobies-Mission-Control-v0.6.0.zip](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.6.0/Woobies-Mission-Control-v0.6.0.zip)
-- [Download the SHA-256 checksum](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.6.0/Woobies-Mission-Control-v0.6.0.zip.sha256)
-- [Read the v0.6.0 release notes](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.6.0)
+- [Download Woobies-Mission-Control-v0.6.1.zip](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.6.1/Woobies-Mission-Control-v0.6.1.zip)
+- [Download the SHA-256 checksum](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.6.1/Woobies-Mission-Control-v0.6.1.zip.sha256)
+- [Read the v0.6.1 release notes](https://github.com/SacredWoobie/woobies-mission-control/releases/tag/v0.6.1)
 
 This is an unofficial community project and is not affiliated with or endorsed
 by the developers or publishers of Kerbal Space Program or any supported mod.

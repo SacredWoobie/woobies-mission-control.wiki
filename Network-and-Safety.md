@@ -2,7 +2,7 @@
 
 ## Local dashboard
 
-Version 0.4.2 serves its compiled browser files and WebSocket telemetry from
+Version 0.6.1 serves its compiled browser files and WebSocket telemetry from
 `127.0.0.1:8090` by default. Both the interface and telemetry remain on the
 local computer.
 
@@ -49,6 +49,19 @@ paths; review them before posting them publicly.
 The launcher can make a cached HTTPS request to GitHub's public Releases API.
 It sends no Mission Control telemetry or GitHub authentication token. Automatic
 checks can be disabled.
+
+For an explicitly confirmed managed update, the launcher accepts only a stable
+immutable release from the canonical Mission Control repository. It verifies
+GitHub and sidecar SHA-256 digests plus the complete archive manifest before an
+external helper replaces package-managed files. The helper keeps a complete
+backup, verifies the result, rolls back failures, and records enough state to
+recover an interrupted transaction on the next launch.
+
+Managed update staging, backup, journal, and diagnostic files remain under the
+extracted package's `.wmc-update` folder. Package-local environments, settings,
+logs, planner data, and unknown files are excluded from managed ownership. The
+updater does not use the selected KSP path and never writes live KSP
+`GameData`.
 
 Install / Repair is limited to the four Mission Control service paths. It
 refuses to run while KSP is open, creates backups, verifies replacements, and

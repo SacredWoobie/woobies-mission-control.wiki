@@ -1,6 +1,6 @@
 # Getting Started
 
-> Applies to Woobie's Mission Control v0.6.0 on Windows.
+> Applies to Woobie's Mission Control v0.6.1 on Windows.
 
 ## Before you start
 
@@ -39,7 +39,7 @@ Without System Heat, Heat Management falls back to stock per-part thermal
 telemetry. Missing optional integrations do not prevent unrelated panels from
 working.
 
-Mission Control v0.6.0 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
+Mission Control v0.6.1 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
 install the older upstream `GameData\kRPC\KRPC.MechJeb.dll` beside it; the
 launcher backs up and removes that superseded copy during service repair.
 
@@ -71,7 +71,7 @@ are not required by an end user.
 
 ## Install
 
-1. [Download the v0.6.0 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.6.0/Woobies-Mission-Control-v0.6.0.zip).
+1. [Download the v0.6.1 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.6.1/Woobies-Mission-Control-v0.6.1.zip).
 2. Extract the complete archive into a writable folder outside KSP's
    `GameData`. Keep the top-level `Dashboard` and `GameData` folders together.
 3. Open `Dashboard` and run `Start KSP Dashboard.bat`.
@@ -86,6 +86,11 @@ are not required by an end user.
    servers while no save is loaded.
 8. Confirm kRPC is running, choose **Test connection**, then start
    **Dashboard feed (telemetry + React)**.
+
+Version 0.6.1 is the first updater-capable package. Install it once through the
+complete ZIP as described above. A future stable immutable release can then be
+reviewed through **Check now** and **Review & install** without replacing the
+whole package manually. See [Upgrading to v0.6.1](Upgrading-to-v0.6.1).
 
 ## Expected addresses
 

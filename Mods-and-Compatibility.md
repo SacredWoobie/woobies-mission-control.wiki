@@ -1,6 +1,6 @@
 # Mods and Compatibility
 
-> This is the v0.6.0 acceptance matrix. Other versions may work, but have not
+> This is the v0.6.1 acceptance matrix. Other versions may work, but have not
 > necessarily received equivalent testing.
 
 ## Required setup
@@ -19,7 +19,7 @@ way to install KSP mods and their dependencies.
 
 ## Accepted versions
 
-| Software or mod | v0.6.0 accepted version/status |
+| Software or mod | v0.6.1 accepted version/status |
 | --- | --- |
 | Kerbal Space Program 1 | `1.12.5` |
 | [Python](https://www.python.org/downloads/windows/) | `3.14` |
@@ -67,7 +67,7 @@ scan is an informational preflight.
 
 Mission Control builds its planning catalog from the running game rather than a
 stock-only list. Stock and Outer Planets Mod body-catalog coverage from v0.4.0
-remains applicable to v0.6.0. Other correctly installed packs should appear
+remains applicable to v0.6.1. Other correctly installed packs should appear
 automatically, but may not have received the same route-by-route testing.
 
 ## Heat and alarm fallbacks

@@ -20,7 +20,7 @@ Close and restart KSP, load the save again, and retest. Inspect `KSP.log` for as
 
 Older installations may contain superseded `KRPC.MissionOverview.dll`,
 `KRPC.VesselScience.dll`, or `GameData\kRPC\KRPC.MechJeb.dll` files. The
-v0.6.0 installer backs them up and removes them automatically.
+v0.6.1 installer backs them up and removes them automatically.
 
 ## Launcher reports packaged service DLLs as duplicate or misplaced
 
@@ -29,6 +29,39 @@ top-level folder is anywhere below KSP's `GameData`, move the complete release
 folder to another writable location, reopen the launcher, and refresh status.
 Do not delete the four service folders that **Install / Repair** placed in their
 normal `GameData` locations.
+
+## Review & install is unavailable
+
+Version 0.6.1 is the first updater-capable package, so v0.6.0 and older
+installations must download and extract the complete v0.6.1 ZIP once. Source
+checkouts and packages without a valid managed install manifest also use the
+full ZIP.
+
+For a future in-app update, confirm:
+
+- **Check now** reports a version newer than the running launcher;
+- the launcher is running from a complete extracted release outside KSP
+  `GameData`;
+- updater-critical package files were not manually replaced; and
+- the published release is stable, immutable, and contains its runtime-update
+  ZIP and checksum.
+
+Use **View release** for the full-package fallback when the launcher explains
+that a release is not installable in-app.
+
+## An update rolled back or needs recovery
+
+Run `Start KSP Dashboard.bat` again. The launcher checks `.wmc-update` before
+normal startup and safely rolls back or clears an interrupted transaction when
+possible. Use `"Start KSP Dashboard.bat" --check` to see whether an update is
+still pending.
+
+Keep the complete package in a writable folder and check antivirus or file
+permissions if replacement was blocked. Do not delete `.wmc-update` while the
+launcher reports an active transaction; its journal, backup, and `update.log`
+are the recovery evidence. Review logs for private paths before sharing them.
+The updater never repairs live KSP service DLLs—use **Install / Repair** with
+KSP closed for that separate operation.
 
 ## Kerbal Alarm Clock says unavailable
 
@@ -82,7 +115,7 @@ that lifecycle behavior.
 - Confirm the dashboard footer says `PLANS · SHARED FILE`.
 - Check that `%LOCALAPPDATA%\WoobiesMissionControl` is writable by the current
   Windows account.
-- Stop duplicate old Dashboard feeds before starting the v0.6.0 feed.
+- Stop duplicate old Dashboard feeds before starting the v0.6.1 feed.
 - Keep the planner backup files if recovery is reported; do not replace them
   with browser-local data from an older development build.
 

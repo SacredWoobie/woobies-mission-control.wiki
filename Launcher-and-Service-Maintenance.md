@@ -1,6 +1,6 @@
 # Launcher and Service Maintenance
 
-> Applies to Woobie's Mission Control v0.6.0.
+> Applies to Woobie's Mission Control v0.6.1.
 
 ## What the launcher manages
 
@@ -34,7 +34,7 @@ are still reported normally.
 
 ## Mission Control KSP services
 
-| Folder and DLL | v0.6.0 version | Purpose |
+| Folder and DLL | v0.6.1 version | Purpose |
 | --- | --- | --- |
 | `WoobiesControlStats/WoobiesControlStats.dll` | `0.2.16.0` | Roster, science, stock thermal data, contract deadlines, packed Flight/resources telemetry, persistent vessel-damage history, KAC recovery, and guarded vessel actions |
 | `KRPC.StageStats/KRPC.StageStats.dll` | `0.2.10.0` | Flight/editor staging, bounded packed Flight stage snapshots, TWR ranges, and VAB/SPH Craft Summary |
@@ -65,4 +65,37 @@ If a DLL is present but its service is unavailable, restart KSP, reload the save
 
 ## Updates and changelog
 
-The launcher can perform a cached check against GitHub's public Releases API, open the release page, and show the current changelog. Automatic checks can be disabled; **Check now** remains available. Update checks do not upload telemetry or a GitHub token.
+The launcher performs a cached check against GitHub's public Releases API and
+can open the release page or show the current changelog. Automatic checks can
+be disabled; **Check now** remains available. Update checks do not upload
+telemetry or a GitHub token.
+
+Version 0.6.1 is the first package that can install a future managed-runtime
+update. Older packages, source checkouts, and packages without a valid
+`WMC-INSTALL-MANIFEST.json` must use the normal full ZIP.
+
+When a newer installable release is available, **Review & install** shows the
+target version and managed-file review before asking for explicit confirmation.
+The updater then:
+
+1. accepts only the canonical stable release from this repository when GitHub
+   reports it immutable;
+2. requires the uniquely named runtime-update ZIP and checksum assets;
+3. verifies GitHub's SHA-256 digests, the checksum sidecar, archive paths,
+   limits, and every manifest file hash before staging;
+4. stops the launcher's owned Dashboard/control-pad process tree and hands the
+   transaction to an external helper;
+5. backs up every managed target, applies and verifies the package update, runs
+   the launcher's health check, and requires restart acknowledgement; and
+6. rolls back on failure or recovers an interrupted transaction on the next
+   launch.
+
+Only files listed in the package's managed manifest can be replaced. The local
+`.venv`, settings, planner data, logs, README/gallery files, and unknown files
+remain user-owned. The package's four `GameData` folders are managed repair
+copies, but the updater never follows the selected KSP path and never writes
+the live KSP `GameData` folder.
+
+**View release** remains the manual fallback when a release is not installable
+in-app. See [Upgrading to v0.6.1](Upgrading-to-v0.6.1) for the one-time
+bootstrap and future update flow.
