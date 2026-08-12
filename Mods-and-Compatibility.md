@@ -1,39 +1,40 @@
 # Mods and Compatibility
 
-> This is the v0.5.1 acceptance matrix. Other versions may work, but have not
+> This is the v0.6.0 acceptance matrix. Other versions may work, but have not
 > necessarily received equivalent testing.
 
 ## Required setup
 
 The minimum live-dashboard setup is KSP `1.12.5`,
 [Python `3.14`](https://www.python.org/downloads/windows/), and the
-[kRPC KSP mod/server `0.5.4`](https://github.com/krpc/krpc/releases/tag/v0.5.4).
+[kRPC KSP mod/server `0.6.0`](https://github.com/krpc/krpc/releases/tag/v0.6.0).
 First-run setup also needs internet access.
 
 The launcher creates an isolated Python environment and installs Python `krpc`
-`0.5.4` and `websockets` `16.0`; `pyserial` `3.5` is added only when the ESP32
-component is selected.
+`0.6.0`, `protobuf` `7.35.1`, and `websockets` `16.0`; `pyserial` `3.5` is
+added only when the ESP32 component is selected.
 
 Use [CKAN](https://github.com/KSP-CKAN/CKAN/releases/latest) as the preferred
 way to install KSP mods and their dependencies.
 
 ## Accepted versions
 
-| Software or mod | v0.5.1 accepted version/status |
+| Software or mod | v0.6.0 accepted version/status |
 | --- | --- |
 | Kerbal Space Program 1 | `1.12.5` |
 | [Python](https://www.python.org/downloads/windows/) | `3.14` |
-| [kRPC KSP mod/server](https://github.com/krpc/krpc/releases/tag/v0.5.4) | `0.5.4` |
-| Python `krpc` | `0.5.4` |
+| [kRPC KSP mod/server](https://github.com/krpc/krpc/releases/tag/v0.6.0) | `0.6.0` |
+| Python `krpc` | `0.6.0` |
+| Python `protobuf` | `7.35.1` |
 | Python `websockets` | `16.0` |
 | Python `pyserial` | `3.5`, ESP32 setup only |
 | [MechJeb 2](https://github.com/MuMech/MechJeb2) | `2.15.3.0` |
-| WoobiesControlStats | `0.2.7` |
-| KRPC.StageStats | `0.2.7` |
-| KRPC.SystemHeat | `0.2.9` |
-| KRPC.WoobiesMechJeb | `0.8.6` |
+| WoobiesControlStats | `0.2.16` |
+| KRPC.StageStats | `0.2.10` |
+| KRPC.SystemHeat | `0.2.11` |
+| KRPC.WoobiesMechJeb | `0.8.10` |
 | [System Heat](https://github.com/KSPModStewards/SystemHeat/releases/tag/0.9.1) | `0.9.1` |
-| [RemoteTech](https://github.com/RemoteTechnologiesGroup/RemoteTech) | Optional; exposed through kRPC `0.5.4` |
+| [RemoteTech](https://github.com/RemoteTechnologiesGroup/RemoteTech) | Optional; exposed through kRPC `0.6.0` |
 | [Notes](https://github.com/zer0Kerbal/Notes/releases/tag/0.17.0.0-adoption) | Optional; tested with `0.17.0.0` |
 | [Kerbal Alarm Clock Updated](https://github.com/linuxgurugamer/KerbalAlarmClock/releases/tag/3.14.2.7) | Optional; tested with `3.14.2.7` |
 | [Near Future Solar](https://github.com/post-kerbin-mining-corporation/NearFutureSolar) | Optional; curved arrays using `ModuleCurvedSolarPanel` are supported |
@@ -66,7 +67,7 @@ scan is an informational preflight.
 
 Mission Control builds its planning catalog from the running game rather than a
 stock-only list. Stock and Outer Planets Mod body-catalog coverage from v0.4.0
-remains applicable to v0.5.1. Other correctly installed packs should appear
+remains applicable to v0.6.0. Other correctly installed packs should appear
 automatically, but may not have received the same route-by-route testing.
 
 ## Heat and alarm fallbacks

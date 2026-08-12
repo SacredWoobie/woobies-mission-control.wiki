@@ -1,6 +1,6 @@
 # Getting Started
 
-> Applies to Woobie's Mission Control v0.5.1 on Windows.
+> Applies to Woobie's Mission Control v0.6.0 on Windows.
 
 ## Before you start
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Kerbal Space Program 1 for Windows | `1.12.5` | The tested game version |
 | [Python](https://www.python.org/downloads/windows/) | `3.14` | Runs the package-local dashboard environment |
-| [kRPC KSP mod/server](https://github.com/krpc/krpc/releases/tag/v0.5.4) | `0.5.4` | Supplies live game data |
+| [kRPC KSP mod/server](https://github.com/krpc/krpc/releases/tag/v0.6.0) | `0.6.0` | Supplies live game data |
 | Internet access | First setup only | Downloads pinned Python packages into the local environment |
 
 Install the standard Windows build of Python 3.14 so the launcher can find it.
@@ -39,7 +39,7 @@ Without System Heat, Heat Management falls back to stock per-part thermal
 telemetry. Missing optional integrations do not prevent unrelated panels from
 working.
 
-Mission Control v0.5.1 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
+Mission Control v0.6.0 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
 install the older upstream `GameData\kRPC\KRPC.MechJeb.dll` beside it; the
 launcher backs up and removes that superseded copy during service repair.
 
@@ -54,16 +54,16 @@ and installs only the dependencies for the selected components:
 
 | Selected component | Installed automatically in `.venv` |
 | --- | --- |
-| Mission Control Dashboard | Python `krpc` `0.5.4` and `websockets` `16.0` |
-| ESP32 Controlpad | Python `krpc` `0.5.4` and `pyserial` `3.5` |
+| Mission Control Dashboard | Python `krpc` `0.6.0`, `protobuf` `7.35.1`, and `websockets` `16.0` |
+| ESP32 Controlpad | Python `krpc` `0.6.0`, `protobuf` `7.35.1`, and `pyserial` `3.5` |
 
 The release also includes the compiled dashboard and four Mission Control kRPC
 services:
 
-- WoobiesControlStats `0.2.7`;
-- KRPC.StageStats `0.2.7`;
-- KRPC.SystemHeat `0.2.9`;
-- KRPC.WoobiesMechJeb `0.8.6`.
+- WoobiesControlStats `0.2.16`;
+- KRPC.StageStats `0.2.10`;
+- KRPC.SystemHeat `0.2.11`;
+- KRPC.WoobiesMechJeb `0.8.10`.
 
 Use the launcher's **Install / Repair** action to place or repair these services
 in `GameData`. Node.js, Vite, pnpm, and React source are development tools and
@@ -71,7 +71,7 @@ are not required by an end user.
 
 ## Install
 
-1. [Download the v0.5.1 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.5.1/Woobies-Mission-Control-v0.5.1.zip).
+1. [Download the v0.6.0 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.6.0/Woobies-Mission-Control-v0.6.0.zip).
 2. Extract the complete archive into a writable folder outside KSP's
    `GameData`. Keep the top-level `Dashboard` and `GameData` folders together.
 3. Open `Dashboard` and run `Start KSP Dashboard.bat`.

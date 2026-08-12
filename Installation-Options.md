@@ -1,6 +1,6 @@
 # Installation Options
 
-> Applies to Woobie's Mission Control v0.5.1.
+> Applies to Woobie's Mission Control v0.6.0.
 
 The first run of `Start KSP Dashboard.bat` offers four choices. Use Up/Down and Enter, or type the option number and press Enter.
 
@@ -13,9 +13,9 @@ The first run of `Start KSP Dashboard.bat` offers four choices. Use Up/Down and 
 
 | Choice | Packages installed in the local `.venv` |
 | --- | --- |
-| Dashboard + ESP32 | `krpc` `0.5.4`, `websockets` `16.0`, and `pyserial` `3.5` |
-| Dashboard only | `krpc` `0.5.4` and `websockets` `16.0` |
-| ESP32 only | `krpc` `0.5.4` and `pyserial` `3.5` |
+| Dashboard + ESP32 | `krpc` `0.6.0`, `protobuf` `7.35.1`, `websockets` `16.0`, and `pyserial` `3.5` |
+| Dashboard only | `krpc` `0.6.0`, `protobuf` `7.35.1`, and `websockets` `16.0` |
+| ESP32 only | `krpc` `0.6.0`, `protobuf` `7.35.1`, and `pyserial` `3.5` |
 | Exit | Nothing |
 
 The BAT creates a package-local `.venv` and installs only the selected dependencies. It does not add, upgrade, or remove packages in your system Python environment.

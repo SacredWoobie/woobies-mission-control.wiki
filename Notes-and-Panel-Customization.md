@@ -1,6 +1,6 @@
 # Notes and Panel Customization
 
-> Applies to Woobie's Mission Control v0.5.1.
+> Applies to Woobie's Mission Control v0.6.0.
 
 ## Notes integration
 

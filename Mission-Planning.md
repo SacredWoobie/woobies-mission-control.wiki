@@ -1,6 +1,6 @@
 # Mission Planning
 
-> Applies to Woobie's Mission Control v0.5.1.
+> Applies to Woobie's Mission Control v0.6.0.
 
 The Delta-V and Resonant Orbit planners are available from the dashboard's
 Tools rail in Mission Control, the VAB/SPH, and Flight. They use the body

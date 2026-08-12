@@ -1,10 +1,10 @@
 # Flight Dashboard
 
-> Applies to Woobie's Mission Control v0.5.1.
+> Applies to Woobie's Mission Control v0.6.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.1/docs/images/v0.5.1/flight-monitor.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.1/docs/images/v0.5.1/flight-monitor.png" width="900" alt="Woobie's Mission Control v0.5.1 Flight Monitor workspace">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.0/docs/images/v0.6.0/flight-damage-monitor.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.0/docs/images/v0.6.0/flight-damage-monitor.png" width="900" alt="Woobie's Mission Control v0.6.0 Flight Monitor with the DAMAGE annunciator and focused broken-part report">
   </a>
 </p>
 
@@ -58,8 +58,8 @@ requires another check. Mission Control creates exactly one node and never
 executes the burn.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.1/docs/images/v0.5.1/flight-plan-workspace.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.5.1/docs/images/v0.5.1/flight-plan-workspace.png" width="900" alt="Woobie's Mission Control v0.5.1 Flight Plan workspace">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.0/docs/images/v0.6.0/flight-plan-workspace.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.0/docs/images/v0.6.0/flight-plan-workspace.png" width="900" alt="Woobie's Mission Control v0.6.0 Flight Plan workspace">
   </a>
 </p>
 
@@ -68,7 +68,7 @@ workflow.
 
 ## Master Caution
 
-The permanent HEAT, REACTOR, COMMS, and POWER indicators summarize actionable
+The permanent HEAT, REACTOR, COMMS, POWER, and DAMAGE indicators summarize actionable
 vessel-wide conditions:
 
 - a new active condition is red and lights Master Caution;
@@ -80,6 +80,16 @@ vessel-wide conditions:
 The acknowledgement/history drawer is keyboard accessible. Source-backed
 unavailable and not-applicable states remain distinct from a valid healthy
 reading.
+
+### DAMAGE monitoring
+
+DAMAGE raises Master Warning for authoritative broken-part conditions and for
+unexpected part losses that remain actionable in the current vessel branch.
+Opening it identifies affected part groups and preserves cleared loss history.
+Normal staging, undocking, clamp release, EVA construction, and fairing jettison
+remain quiet. WoobiesControlStats `0.2.16` supplies the packed persistent view;
+older service sets retain the narrower stock fallback without inventing loss
+history.
 
 ## SAS and throttle sources
 

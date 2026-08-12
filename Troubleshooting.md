@@ -20,7 +20,7 @@ Close and restart KSP, load the save again, and retest. Inspect `KSP.log` for as
 
 Older installations may contain superseded `KRPC.MissionOverview.dll`,
 `KRPC.VesselScience.dll`, or `GameData\kRPC\KRPC.MechJeb.dll` files. The
-v0.5.1 installer backs them up and removes them automatically.
+v0.6.0 installer backs them up and removes them automatically.
 
 ## Launcher reports packaged service DLLs as duplicate or misplaced
 
@@ -33,7 +33,7 @@ normal `GameData` locations.
 ## Kerbal Alarm Clock says unavailable
 
 1. Confirm Kerbal Alarm Clock Updated is installed and working in KSP.
-2. Confirm `WoobiesControlStats 0.2.7` is installed and registered.
+2. Confirm `WoobiesControlStats 0.2.16` is installed and registered.
 3. Restart KSP completely, load the save, and allow a few seconds for KAC's API to initialize.
 4. Run **Test connection** again.
 
@@ -41,7 +41,7 @@ The service includes a scene-safe bootstrap that waits for KAC and retries the o
 
 ## Heat Management is missing System Heat
 
-Check the launcher's System Heat detection and verify `KRPC.SystemHeat 0.2.9`
+Check the launcher's System Heat detection and verify `KRPC.SystemHeat 0.2.11`
 is registered. When System Heat is missing, unavailable, or has no
 active-vessel loops, the panel intentionally uses stock thermal monitoring in
 watts.
@@ -56,13 +56,13 @@ available actions; Mission Control will not fabricate a stop control.
 ## Craft Summary works but editor staging is blank
 
 Craft Summary comes from StageStats. Full staging simulation additionally
-requires MechJeb 2 `2.15.3.0` and `KRPC.WoobiesMechJeb 0.8.6`. Review the
+requires MechJeb 2 `2.15.3.0` and `KRPC.WoobiesMechJeb 0.8.10`. Review the
 compatibility preflight and restart KSP after changing DLLs.
 
 ## Editor staging remains on Recalculating
 
-Confirm MechJeb 2 `2.15.3.0`, `KRPC.StageStats 0.2.7`, and
-`KRPC.WoobiesMechJeb 0.8.6` are installed, then restart KSP. A terminal
+Confirm MechJeb 2 `2.15.3.0`, `KRPC.StageStats 0.2.10`, and
+`KRPC.WoobiesMechJeb 0.8.10` are installed, then restart KSP. A terminal
 decoupler-only stage is valid and should appear with zero delta-v; it should
 not prevent earlier powered stages from publishing.
 
@@ -73,7 +73,7 @@ Verify stock SAS is actually engaged and the vessel has SAS capability. When Sma
 ## Consumables show 0/0 for the current stage
 
 If vessel totals are correct but a stage row is not, use Install / Repair to
-confirm `KRPC.StageStats 0.2.7`, then restart KSP. Reverts and scene changes
+confirm `KRPC.StageStats 0.2.10`, then restart KSP. Reverts and scene changes
 should rebuild stage/resource snapshots; stale older service DLLs can prevent
 that lifecycle behavior.
 
@@ -82,7 +82,7 @@ that lifecycle behavior.
 - Confirm the dashboard footer says `PLANS · SHARED FILE`.
 - Check that `%LOCALAPPDATA%\WoobiesMissionControl` is writable by the current
   Windows account.
-- Stop duplicate old Dashboard feeds before starting the v0.5.1 feed.
+- Stop duplicate old Dashboard feeds before starting the v0.6.0 feed.
 - Keep the planner backup files if recovery is reported; do not replace them
   with browser-local data from an older development build.
 
@@ -91,7 +91,7 @@ that lifecycle behavior.
 Select the vessel again after docking, reconnecting, changing scenes, or any
 other event that may replace its kRPC object identity. Mission Control
 intentionally rejects actions against stale vessel detail. Termination also
-requires the packaged `WoobiesControlStats 0.2.7`; recovery remains governed by KSP's stock
+requires the packaged `WoobiesControlStats 0.2.16`; recovery remains governed by KSP's stock
 recoverability rule.
 
 ## Create KSP node does nothing
