@@ -1,10 +1,10 @@
 # Mission Control Overview
 
-> Applies to Woobie's Mission Control v0.6.1.
+> Applies to Woobie's Mission Control v0.7.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/space-center-overview.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/space-center-overview.png" width="900" alt="Woobie's Mission Control v0.6.1 Space Center overview">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/space-center-overview.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/space-center-overview.png" width="900" alt="Woobie's Mission Control v0.7.0 Space Center overview">
   </a>
 </p>
 
@@ -54,7 +54,7 @@ names remain distinct. When KSP supplies the fields, the briefing combines:
 - **Recover Vessel** appears only when KSP's stock recoverability rule allows
   recovery and uses KSP's normal recovery path.
 - **Terminate Vessel** appears when recovery is unavailable. It requires
-  WoobiesControlStats `0.2.16`, destructive confirmation, and fresh identity,
+  WoobiesControlStats `0.2.21`, destructive confirmation, and fresh identity,
   recoverability, and crew checks. Every Kerbal who would be killed is named.
 
 Docking, scene changes, reconnects, or vessel replacement can invalidate a
@@ -87,8 +87,8 @@ copy and technical conditions, the absolute KSP due date and universal time,
 rewards, and notes when KSP exposes them.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/active-contract-focus.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/active-contract-focus.png" width="900" alt="Woobie's Mission Control v0.6.1 focused Active Contracts reader with absolute due date">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/active-contract-focus.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/active-contract-focus.png" width="900" alt="Woobie's Mission Control v0.7.0 focused Active Contracts reader with absolute due date">
   </a>
 </p>
 

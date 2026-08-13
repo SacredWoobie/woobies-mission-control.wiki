@@ -1,6 +1,6 @@
 # Getting Started
 
-> Applies to Woobie's Mission Control v0.6.1 on Windows.
+> Applies to Woobie's Mission Control v0.7.0 on Windows.
 
 ## Before you start
 
@@ -32,6 +32,7 @@ The dashboard works without these mods, but each one enables additional data:
 | [Kerbal Alarm Clock Updated](https://github.com/linuxgurugamer/KerbalAlarmClock/releases/tag/3.14.2.7) | `3.14.2.7` | KAC alarms beside stock alarms |
 | [RemoteTech](https://github.com/RemoteTechnologiesGroup/RemoteTech) | Optional | Signal-delay telemetry when RemoteTech is active |
 | [Near Future Electrical](https://github.com/post-kerbin-mining-corporation/NearFutureElectrical) and related producers | Optional | Detailed electrical-generation sources |
+| Dynamic Battery Storage | Optional | Preferred VAB/SPH electrical producer and consumer inventory, with stock fallback |
 | [Near Future Solar](https://github.com/post-kerbin-mining-corporation/NearFutureSolar) | Optional | Curved-panel generation and exposure telemetry |
 | [Far Future Technologies](https://github.com/post-kerbin-mining-corporation/FarFutureTechnologies) | Optional | Fusion reactor telemetry, fuel life, startup charge, and native controls |
 
@@ -39,7 +40,7 @@ Without System Heat, Heat Management falls back to stock per-part thermal
 telemetry. Missing optional integrations do not prevent unrelated panels from
 working.
 
-Mission Control v0.6.1 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
+Mission Control v0.7.0 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
 install the older upstream `GameData\kRPC\KRPC.MechJeb.dll` beside it; the
 launcher backs up and removes that superseded copy during service repair.
 
@@ -60,7 +61,7 @@ and installs only the dependencies for the selected components:
 The release also includes the compiled dashboard and four Mission Control kRPC
 services:
 
-- WoobiesControlStats `0.2.16`;
+- WoobiesControlStats `0.2.21`;
 - KRPC.StageStats `0.2.10`;
 - KRPC.SystemHeat `0.2.11`;
 - KRPC.WoobiesMechJeb `0.8.10`.
@@ -71,7 +72,7 @@ are not required by an end user.
 
 ## Install
 
-1. [Download the v0.6.1 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.6.1/Woobies-Mission-Control-v0.6.1.zip).
+1. [Download the v0.7.0 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.7.0/Woobies-Mission-Control-v0.7.0.zip).
 2. Extract the complete archive into a writable folder outside KSP's
    `GameData`. Keep the top-level `Dashboard` and `GameData` folders together.
 3. Open `Dashboard` and run `Start KSP Dashboard.bat`.
@@ -87,10 +88,10 @@ are not required by an end user.
 8. Confirm kRPC is running, choose **Test connection**, then start
    **Dashboard feed (telemetry + React)**.
 
-Version 0.6.1 is the first updater-capable package. Install it once through the
-complete ZIP as described above. A future stable immutable release can then be
-reviewed through **Check now** and **Review & install** without replacing the
-whole package manually. See [Upgrading to v0.6.1](Upgrading-to-v0.6.1).
+Existing v0.6.1 users can install v0.7.0 through **Check now** and **Review &
+install**. Version 0.6.0 and older packages do not contain the trusted updater,
+so install the complete v0.7.0 ZIP instead. See
+[Upgrading to v0.7.0](Upgrading-to-v0.7.0).
 
 ## Expected addresses
 

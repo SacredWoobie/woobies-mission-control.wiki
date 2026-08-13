@@ -1,6 +1,6 @@
 # Installation Options
 
-> Applies to Woobie's Mission Control v0.6.1.
+> Applies to Woobie's Mission Control v0.7.0.
 
 The first run of `Start KSP Dashboard.bat` offers four choices. Use Up/Down and Enter, or type the option number and press Enter.
 

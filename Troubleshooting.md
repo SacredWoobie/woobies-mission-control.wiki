@@ -20,7 +20,7 @@ Close and restart KSP, load the save again, and retest. Inspect `KSP.log` for as
 
 Older installations may contain superseded `KRPC.MissionOverview.dll`,
 `KRPC.VesselScience.dll`, or `GameData\kRPC\KRPC.MechJeb.dll` files. The
-v0.6.1 installer backs them up and removes them automatically.
+v0.7.0 installer backs them up and removes them automatically.
 
 ## Launcher reports packaged service DLLs as duplicate or misplaced
 
@@ -32,10 +32,10 @@ normal `GameData` locations.
 
 ## Review & install is unavailable
 
-Version 0.6.1 is the first updater-capable package, so v0.6.0 and older
-installations must download and extract the complete v0.6.1 ZIP once. Source
-checkouts and packages without a valid managed install manifest also use the
-full ZIP.
+Version 0.6.1 is the first updater-capable package and can install v0.7.0
+through **Review & install**. Version 0.6.0 and older installations, source
+checkouts, and packages without a valid managed install manifest must download
+and extract the complete v0.7.0 ZIP.
 
 For a future in-app update, confirm:
 
@@ -66,7 +66,7 @@ KSP closed for that separate operation.
 ## Kerbal Alarm Clock says unavailable
 
 1. Confirm Kerbal Alarm Clock Updated is installed and working in KSP.
-2. Confirm `WoobiesControlStats 0.2.16` is installed and registered.
+2. Confirm `WoobiesControlStats 0.2.21` is installed and registered.
 3. Restart KSP completely, load the save, and allow a few seconds for KAC's API to initialize.
 4. Run **Test connection** again.
 
@@ -99,6 +99,20 @@ Confirm MechJeb 2 `2.15.3.0`, `KRPC.StageStats 0.2.10`, and
 decoupler-only stage is valid and should appear with zero delta-v; it should
 not prevent earlier powered stages from publishing.
 
+## Editor electricity is stale, empty, or shows an unexpected zero
+
+Confirm `WoobiesControlStats 0.2.21` is installed and registered, then reopen
+the VAB/SPH or restart KSP after changing DLLs. **New Craft** should clear the
+previous craft immediately. Part additions and most PAW changes refresh at
+once; third-party actions that omit KSP's normal editor-change event are picked
+up by a bounded compatibility refresh, so allow about one second.
+
+When Dynamic Battery Storage is still initializing, the panel reports warming
+instead of treating retained values as current. If that integration is absent,
+supported stock producer and consumer modules remain available as a fallback.
+Check a part's active PAW state in KSP when an antenna or other conditional load
+does not match the expected rate.
+
 ## Stock SAS reports Off
 
 Verify stock SAS is actually engaged and the vessel has SAS capability. When Smart A.S.S controls attitude, the tile intentionally reports **Smart A.S.S (MechJeb)** rather than stock SAS. Very brief stock-SAS toggles are filtered to avoid flicker.
@@ -115,7 +129,7 @@ that lifecycle behavior.
 - Confirm the dashboard footer says `PLANS · SHARED FILE`.
 - Check that `%LOCALAPPDATA%\WoobiesMissionControl` is writable by the current
   Windows account.
-- Stop duplicate old Dashboard feeds before starting the v0.6.1 feed.
+- Stop duplicate old Dashboard feeds before starting the v0.7.0 feed.
 - Keep the planner backup files if recovery is reported; do not replace them
   with browser-local data from an older development build.
 
@@ -124,7 +138,7 @@ that lifecycle behavior.
 Select the vessel again after docking, reconnecting, changing scenes, or any
 other event that may replace its kRPC object identity. Mission Control
 intentionally rejects actions against stale vessel detail. Termination also
-requires the packaged `WoobiesControlStats 0.2.16`; recovery remains governed by KSP's stock
+requires the packaged `WoobiesControlStats 0.2.21`; recovery remains governed by KSP's stock
 recoverability rule.
 
 ## Create KSP node does nothing

@@ -1,6 +1,6 @@
 # Mods and Compatibility
 
-> This is the v0.6.1 acceptance matrix. Other versions may work, but have not
+> This is the v0.7.0 acceptance matrix. Other versions may work, but have not
 > necessarily received equivalent testing.
 
 ## Required setup
@@ -19,7 +19,7 @@ way to install KSP mods and their dependencies.
 
 ## Accepted versions
 
-| Software or mod | v0.6.1 accepted version/status |
+| Software or mod | v0.7.0 accepted version/status |
 | --- | --- |
 | Kerbal Space Program 1 | `1.12.5` |
 | [Python](https://www.python.org/downloads/windows/) | `3.14` |
@@ -29,11 +29,12 @@ way to install KSP mods and their dependencies.
 | Python `websockets` | `16.0` |
 | Python `pyserial` | `3.5`, ESP32 setup only |
 | [MechJeb 2](https://github.com/MuMech/MechJeb2) | `2.15.3.0` |
-| WoobiesControlStats | `0.2.16` |
+| WoobiesControlStats | `0.2.21` |
 | KRPC.StageStats | `0.2.10` |
 | KRPC.SystemHeat | `0.2.11` |
 | KRPC.WoobiesMechJeb | `0.8.10` |
 | [System Heat](https://github.com/KSPModStewards/SystemHeat/releases/tag/0.9.1) | `0.9.1` |
+| Dynamic Battery Storage | Optional; preferred Editor electrical model with stock fallback |
 | [RemoteTech](https://github.com/RemoteTechnologiesGroup/RemoteTech) | Optional; exposed through kRPC `0.6.0` |
 | [Notes](https://github.com/zer0Kerbal/Notes/releases/tag/0.17.0.0-adoption) | Optional; tested with `0.17.0.0` |
 | [Kerbal Alarm Clock Updated](https://github.com/linuxgurugamer/KerbalAlarmClock/releases/tag/3.14.2.7) | Optional; tested with `3.14.2.7` |
@@ -50,6 +51,7 @@ than assuming they are broken.
 | Integration | What it enables |
 | --- | --- |
 | MechJeb 2 + KRPC.WoobiesMechJeb | Stage analysis, Smart A.S.S status, transfer windows, porkchop plots, and maneuver preview |
+| Dynamic Battery Storage | VAB/SPH electrical producer and consumer inventories, battery endurance, and scenario planning; stock modules remain the fallback |
 | System Heat | Heat-loop generation, rejection, net load, components, temperature, and guarded radiator controls in kW |
 | No System Heat | Automatic stock per-part temperature and heat-flux monitoring in W |
 | [Near Future Electrical](https://github.com/post-kerbin-mining-corporation/NearFutureElectrical) and related producers | Reactor, RTG, alternator, fuel-cell, and related output details |
@@ -67,7 +69,7 @@ scan is an informational preflight.
 
 Mission Control builds its planning catalog from the running game rather than a
 stock-only list. Stock and Outer Planets Mod body-catalog coverage from v0.4.0
-remains applicable to v0.6.1. Other correctly installed packs should appear
+remains applicable to v0.7.0. Other correctly installed packs should appear
 automatically, but may not have received the same route-by-route testing.
 
 ## Heat and alarm fallbacks

@@ -1,6 +1,6 @@
 # Launcher and Service Maintenance
 
-> Applies to Woobie's Mission Control v0.6.1.
+> Applies to Woobie's Mission Control v0.7.0.
 
 ## What the launcher manages
 
@@ -34,9 +34,9 @@ are still reported normally.
 
 ## Mission Control KSP services
 
-| Folder and DLL | v0.6.1 version | Purpose |
+| Folder and DLL | v0.7.0 version | Purpose |
 | --- | --- | --- |
-| `WoobiesControlStats/WoobiesControlStats.dll` | `0.2.16.0` | Roster, science, stock thermal data, contract deadlines, packed Flight/resources telemetry, persistent vessel-damage history, KAC recovery, and guarded vessel actions |
+| `WoobiesControlStats/WoobiesControlStats.dll` | `0.2.21.0` | Roster, science, stock thermal data, contract deadlines, packed Flight/resources telemetry, persistent vessel-damage history, KAC recovery, guarded vessel actions, and the Editor electrical snapshot |
 | `KRPC.StageStats/KRPC.StageStats.dll` | `0.2.10.0` | Flight/editor staging, bounded packed Flight stage snapshots, TWR ranges, and VAB/SPH Craft Summary |
 | `KRPC.SystemHeat/KRPC.SystemHeat.dll` | `0.2.11.0` | System Heat loops, electrical sources, reactors/radiators, and packed heat/electricity telemetry |
 | `KRPC.WoobiesMechJeb/KRPC.WoobiesMechJeb.dll` | `0.8.10.0` | MechJeb 2.15.3 staging and mission-transfer bridge |
@@ -70,9 +70,10 @@ can open the release page or show the current changelog. Automatic checks can
 be disabled; **Check now** remains available. Update checks do not upload
 telemetry or a GitHub token.
 
-Version 0.6.1 is the first package that can install a future managed-runtime
-update. Older packages, source checkouts, and packages without a valid
-`WMC-INSTALL-MANIFEST.json` must use the normal full ZIP.
+Version 0.6.1 introduced managed-runtime updates, and it can install v0.7.0
+through the explicitly confirmed flow. Version 0.6.0 and older packages,
+source checkouts, and packages without a valid `WMC-INSTALL-MANIFEST.json` must
+use the normal full ZIP.
 
 When a newer installable release is available, **Review & install** shows the
 target version and managed-file review before asking for explicit confirmation.
@@ -97,5 +98,5 @@ copies, but the updater never follows the selected KSP path and never writes
 the live KSP `GameData` folder.
 
 **View release** remains the manual fallback when a release is not installable
-in-app. See [Upgrading to v0.6.1](Upgrading-to-v0.6.1) for the one-time
-bootstrap and future update flow.
+in-app. See [Upgrading to v0.7.0](Upgrading-to-v0.7.0) for the in-app and
+full-package upgrade paths.

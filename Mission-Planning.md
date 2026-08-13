@@ -1,6 +1,6 @@
 # Mission Planning
 
-> Applies to Woobie's Mission Control v0.6.1.
+> Applies to Woobie's Mission Control v0.7.0.
 
 The Delta-V and Resonant Orbit planners are available from the dashboard's
 Tools rail in Mission Control, the VAB/SPH, and Flight. They use the body
@@ -58,6 +58,10 @@ scenes does not automatically mark a step complete.
 Planner data is stored under `%LOCALAPPDATA%\WoobiesMissionControl` with bounded
 history and backup recovery. Browser tabs connected to the same feed share the
 same saved library.
+
+When a saved plan is loaded, **Update plan** changes that record and **Save as
+new** creates another. Confirmation and error feedback use a dedicated header
+row so those messages remain visible without covering either save action.
 
 ## Transfer maneuver workflow
 

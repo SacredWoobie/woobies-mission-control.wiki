@@ -1,15 +1,17 @@
 # Flight Dashboard
 
-> Applies to Woobie's Mission Control v0.6.1.
+> Applies to Woobie's Mission Control v0.7.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/flight-damage-monitor.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/flight-damage-monitor.png" width="900" alt="Woobie's Mission Control v0.6.1 Flight Monitor with the DAMAGE annunciator and focused broken-part report">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/flight-damage-monitor.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/flight-damage-monitor.png" width="900" alt="Woobie's Mission Control v0.7.0 Flight Monitor with its instrument plate, DAMAGE annunciator, and focused broken-part report">
   </a>
 </p>
 
 Flight keeps core vessel state visible beside one of two operational
-workspaces. Most data is read-only. Mission Control can clear the currently
+workspaces. A shared instrument plate combines MONITOR/PLAN selection, Master
+Warning, five annunciators, and workspace rebalance without displacing the
+active panels. Most data is read-only. Mission Control can clear the currently
 revalidated target and create one separately confirmed maneuver node; executing
 burns, steering, staging, throttle, and every other flight action remain in KSP.
 
@@ -58,8 +60,8 @@ requires another check. Mission Control creates exactly one node and never
 executes the burn.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/flight-plan-workspace.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/flight-plan-workspace.png" width="900" alt="Woobie's Mission Control v0.6.1 Flight Plan workspace">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/flight-plan-workspace.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/flight-plan-workspace.png" width="900" alt="Woobie's Mission Control v0.7.0 Flight Plan workspace">
   </a>
 </p>
 
@@ -87,7 +89,7 @@ DAMAGE raises Master Warning for authoritative broken-part conditions and for
 unexpected part losses that remain actionable in the current vessel branch.
 Opening it identifies affected part groups and preserves cleared loss history.
 Normal staging, undocking, clamp release, EVA construction, and fairing jettison
-remain quiet. WoobiesControlStats `0.2.16` supplies the packed persistent view;
+remain quiet. WoobiesControlStats `0.2.21` supplies the packed persistent view;
 older service sets retain the narrower stock fallback without inventing loss
 history.
 

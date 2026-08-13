@@ -1,16 +1,16 @@
 # VAB and SPH
 
-> Applies to Woobie's Mission Control v0.6.1.
+> Applies to Woobie's Mission Control v0.7.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/editor-craft-analysis.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.6.1/docs/images/v0.6.0/editor-craft-analysis.png" width="900" alt="Woobie's Mission Control v0.6.1 VAB craft-analysis workspace">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/editor-craft-analysis.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/editor-craft-analysis.png" width="900" alt="Woobie's Mission Control v0.7.0 VAB workspace with staging, resources, electricity planning, and pinned plans">
   </a>
 </p>
 
 The Editor view combines craft identity and totals with MechJeb-backed staging,
-resource inventory, and compact pinned plans before launch. It works in both the
-VAB and SPH.
+resource inventory, read-only electricity planning, and compact pinned plans
+before launch. It works in both the VAB and SPH.
 
 ## Craft overview
 
@@ -50,6 +50,28 @@ On an airless body, atmospheric and vacuum results converge while TWR follows
 the selected body's gravity. Short-landscape layouts bound the staging list and
 use compact two-column resources to remain inside the viewport.
 
+## Electricity planner
+
+The Electricity surface keeps live craft data and planning assumptions
+separate. Its source-backed readout shows:
+
+- total battery charge and capacity;
+- generated and consumed EC/s in continuously visible component ledgers;
+- current net rate and battery endurance;
+- conservative circular-orbit eclipse time and whether the next eclipse holds;
+- daylight recharge time and recurring-orbit sustainability.
+
+The scenario rail can change body, altitude, shadow entry, sunlight
+availability, and which consumer roles are included. Those controls are
+session-only calculations: they do not toggle parts, edit action groups, or
+mutate the craft.
+
+WoobiesControlStats `0.2.21` prefers Dynamic Battery Storage's editor model when
+that integration is ready and otherwise inventories supported stock modules.
+Unavailable or warming data is labeled instead of being treated as zero. New
+Craft clears the previous electrical snapshot immediately, and part or PAW
+changes are refreshed by editor events plus a bounded compatibility check.
+
 ## Assigned plans
 
 A saved Delta-V or Resonant Orbit plan assigned to the current craft appears as
@@ -61,6 +83,7 @@ a compact operational briefing beside the analysis.
   shortfall, shows the connected route, and expands long routes inside a bounded
   region.
 
-Pinned plans retain the same craft-analysis row on wide screens. The Editor
-remains read-only: checking off mission steps and creating transfer nodes are
-Flight-only actions.
+Wide layouts keep Staging and Resource Inventory as the stable central core,
+with Electricity alongside them and a dedicated third column when a companion
+plan is pinned. The Editor remains read-only: checking off mission steps and
+creating transfer nodes are Flight-only actions.
