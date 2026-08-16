@@ -1,6 +1,6 @@
 # Mods and Compatibility
 
-> This is the v0.7.0 acceptance matrix. Other versions may work, but have not
+> This is the v0.8.0 acceptance matrix. Other versions may work, but have not
 > necessarily received equivalent testing.
 
 ## Required setup
@@ -19,7 +19,7 @@ way to install KSP mods and their dependencies.
 
 ## Accepted versions
 
-| Software or mod | v0.7.0 accepted version/status |
+| Software or mod | v0.8.0 accepted version/status |
 | --- | --- |
 | Kerbal Space Program 1 | `1.12.5` |
 | [Python](https://www.python.org/downloads/windows/) | `3.14` |
@@ -36,7 +36,7 @@ way to install KSP mods and their dependencies.
 | [System Heat](https://github.com/KSPModStewards/SystemHeat/releases/tag/0.9.1) | `0.9.1` |
 | Dynamic Battery Storage | Optional; preferred Editor electrical model with stock fallback |
 | [RemoteTech](https://github.com/RemoteTechnologiesGroup/RemoteTech) | Optional; exposed through kRPC `0.6.0` |
-| [Notes](https://github.com/zer0Kerbal/Notes/releases/tag/0.17.0.0-adoption) | Optional; tested with `0.17.0.0` |
+| [zer0Kerbal's Notes (Kollege Ruled)](https://github.com/zer0Kerbal/Notes/releases/tag/0.17.0.0-adoption) | Optional; tested with `0.17.0.0` |
 | [Kerbal Alarm Clock Updated](https://github.com/linuxgurugamer/KerbalAlarmClock/releases/tag/3.14.2.7) | Optional; tested with `3.14.2.7` |
 | [Near Future Solar](https://github.com/post-kerbin-mining-corporation/NearFutureSolar) | Optional; curved arrays using `ModuleCurvedSolarPanel` are supported |
 | [Far Future Technologies](https://github.com/post-kerbin-mining-corporation/FarFutureTechnologies) | Optional; fusion reactor telemetry, shared-fuel life, startup charge, and controls |
@@ -58,7 +58,7 @@ than assuming they are broken.
 | Near Future Solar and other `ModuleCurvedSolarPanel` parts | Curved-panel generation and solar exposure alongside stock panels |
 | Far Future Technologies | Fusion output, throttle, temperature, limiting-fuel life, startup charge, and native controls |
 | RemoteTech | Signal delay when RemoteTech is the active communications provider |
-| Notes | Read-only note browser and pinned Flight note |
+| zer0Kerbal's Notes (Kollege Ruled) | Read-only note browser and pinned Flight note |
 | Kerbal Alarm Clock Updated | KAC alarms merged with stock alarms |
 
 Missing optional integrations should not prevent unrelated panels from
@@ -69,7 +69,7 @@ scan is an informational preflight.
 
 Mission Control builds its planning catalog from the running game rather than a
 stock-only list. Stock and Outer Planets Mod body-catalog coverage from v0.4.0
-remains applicable to v0.7.0. Other correctly installed packs should appear
+remains applicable to v0.8.0. Other correctly installed packs should appear
 automatically, but may not have received the same route-by-route testing.
 
 ## Heat and alarm fallbacks

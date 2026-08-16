@@ -20,7 +20,7 @@ Close and restart KSP, load the save again, and retest. Inspect `KSP.log` for as
 
 Older installations may contain superseded `KRPC.MissionOverview.dll`,
 `KRPC.VesselScience.dll`, or `GameData\kRPC\KRPC.MechJeb.dll` files. The
-v0.7.0 installer backs them up and removes them automatically.
+v0.8.0 installer backs them up and removes them automatically.
 
 ## Launcher reports packaged service DLLs as duplicate or misplaced
 
@@ -32,10 +32,10 @@ normal `GameData` locations.
 
 ## Review & install is unavailable
 
-Version 0.6.1 is the first updater-capable package and can install v0.7.0
-through **Review & install**. Version 0.6.0 and older installations, source
-checkouts, and packages without a valid managed install manifest must download
-and extract the complete v0.7.0 ZIP.
+Version 0.6.1 is the first updater-capable package and eligible packages can
+install v0.8.0 through **Review & install**. Version 0.6.0 and older
+installations, source checkouts, and packages without a valid managed install
+manifest must download and extract the complete v0.8.0 ZIP.
 
 For a future in-app update, confirm:
 
@@ -62,6 +62,24 @@ launcher reports an active transaction; its journal, backup, and `update.log`
 are the recovery evidence. Review logs for private paths before sharing them.
 The updater never repairs live KSP service DLLs—use **Install / Repair** with
 KSP closed for that separate operation.
+
+## A trusted device cannot open the LAN URL
+
+1. Confirm **Allow local network access** is enabled and Dashboard Feed is
+   running. Changing the LAN setting or address stops the feed until you click
+   **Start** again.
+2. Choose **Refresh**, confirm the selected address is still active, and use
+   **Copy LAN URL** again. Do not substitute `localhost` or `127.0.0.1` on the
+   second device.
+3. Confirm both devices are on the same trusted private network and that a VPN,
+   guest Wi-Fi isolation, or multiple adapters are not routing them differently.
+4. If Windows prompted, allow Python/Mission Control on **Private networks
+   only**. Mission Control does not create firewall rules automatically.
+5. Keep port `8090` private. Do not add router forwarding or a Public-network
+   firewall rule to make the connection work.
+
+With LAN access enabled, **Start** intentionally does not open the host's
+browser. Choose **Open dashboard** for the host's local loopback tab.
 
 ## Kerbal Alarm Clock says unavailable
 
@@ -129,7 +147,7 @@ that lifecycle behavior.
 - Confirm the dashboard footer says `PLANS · SHARED FILE`.
 - Check that `%LOCALAPPDATA%\WoobiesMissionControl` is writable by the current
   Windows account.
-- Stop duplicate old Dashboard feeds before starting the v0.7.0 feed.
+- Stop duplicate old Dashboard feeds before starting the v0.8.0 feed.
 - Keep the planner backup files if recovery is reported; do not replace them
   with browser-local data from an older development build.
 
@@ -154,6 +172,8 @@ same vessel is still active and inspect `KSP.log` for WoobiesMechJeb errors.
 ## Notes does not appear
 
 - Select the main KSP folder in the launcher and restart Dashboard Feed.
+- Confirm zer0Kerbal's Notes (Kollege Ruled) is installed. Mission Control
+  v0.8.0 is tested with Notes `0.17.0.0`.
 - Confirm Notes stores files under `GameData\Notes\Plugins\PluginData\notes` or the accepted lowercase `GameData\notes` variant.
 - For a Ship Log, confirm the vessel name matches KSP exactly.
 

@@ -1,10 +1,10 @@
 # VAB and SPH
 
-> Applies to Woobie's Mission Control v0.7.0.
+> Applies to Woobie's Mission Control v0.8.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/editor-craft-analysis.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/editor-craft-analysis.png" width="900" alt="Woobie's Mission Control v0.7.0 VAB workspace with staging, resources, electricity planning, and pinned plans">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.8.0/docs/images/v0.7.3/editor-catppuccin-portrait.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.8.0/docs/images/v0.7.3/editor-catppuccin-portrait.png" width="900" alt="Woobie's Mission Control v0.8.0 VAB workspace with staging, resources, electricity planning, and pinned plans">
   </a>
 </p>
 

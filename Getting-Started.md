@@ -1,6 +1,6 @@
 # Getting Started
 
-> Applies to Woobie's Mission Control v0.7.0 on Windows.
+> Applies to Woobie's Mission Control v0.8.0 on Windows.
 
 ## Before you start
 
@@ -28,7 +28,7 @@ The dashboard works without these mods, but each one enables additional data:
 | --- | --- | --- |
 | [MechJeb 2](https://github.com/MuMech/MechJeb2) | `2.15.3.0` | Stage simulation, Smart A.S.S status, transfer windows, and maneuver planning |
 | [System Heat](https://github.com/KSPModStewards/SystemHeat/releases/tag/0.9.1) | `0.9.1` | Heat-loop and component telemetry plus guarded radiator controls in kW |
-| [Notes](https://github.com/zer0Kerbal/Notes/releases/tag/0.17.0.0-adoption) | `0.17.0.0` | Read-only note browser and pinned Flight note |
+| [zer0Kerbal's Notes (Kollege Ruled)](https://github.com/zer0Kerbal/Notes/releases/tag/0.17.0.0-adoption) | `0.17.0.0` | Read-only note browser and pinned Flight note |
 | [Kerbal Alarm Clock Updated](https://github.com/linuxgurugamer/KerbalAlarmClock/releases/tag/3.14.2.7) | `3.14.2.7` | KAC alarms beside stock alarms |
 | [RemoteTech](https://github.com/RemoteTechnologiesGroup/RemoteTech) | Optional | Signal-delay telemetry when RemoteTech is active |
 | [Near Future Electrical](https://github.com/post-kerbin-mining-corporation/NearFutureElectrical) and related producers | Optional | Detailed electrical-generation sources |
@@ -40,7 +40,7 @@ Without System Heat, Heat Management falls back to stock per-part thermal
 telemetry. Missing optional integrations do not prevent unrelated panels from
 working.
 
-Mission Control v0.7.0 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
+Mission Control v0.8.0 supplies its own `KRPC.WoobiesMechJeb` bridge. Do not
 install the older upstream `GameData\kRPC\KRPC.MechJeb.dll` beside it; the
 launcher backs up and removes that superseded copy during service repair.
 
@@ -72,7 +72,7 @@ are not required by an end user.
 
 ## Install
 
-1. [Download the v0.7.0 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.7.0/Woobies-Mission-Control-v0.7.0.zip).
+1. [Download the v0.8.0 ZIP](https://github.com/SacredWoobie/woobies-mission-control/releases/download/v0.8.0/Woobies-Mission-Control-v0.8.0.zip).
 2. Extract the complete archive into a writable folder outside KSP's
    `GameData`. Keep the top-level `Dashboard` and `GameData` folders together.
 3. Open `Dashboard` and run `Start KSP Dashboard.bat`.
@@ -86,12 +86,13 @@ are not required by an end user.
    VAB/SPH, or Flight. The main menu is not sufficient because kRPC stops its
    servers while no save is loaded.
 8. Confirm kRPC is running, choose **Test connection**, then start
-   **Dashboard feed (telemetry + React)**.
+   **Dashboard feed (telemetry + React)**. With LAN access off, the launcher
+   opens the local dashboard automatically.
 
-Existing v0.6.1 users can install v0.7.0 through **Check now** and **Review &
-install**. Version 0.6.0 and older packages do not contain the trusted updater,
-so install the complete v0.7.0 ZIP instead. See
-[Upgrading to v0.7.0](Upgrading-to-v0.7.0).
+Eligible updater-capable packages can install v0.8.0 through **Check now** and
+**Review & install**. Version 0.6.0 and older packages, source checkouts, and
+packages without a valid managed-install manifest must use the complete v0.8.0
+ZIP. See [Upgrading to v0.8.0](Upgrading-to-v0.8.0).
 
 ## Expected addresses
 
@@ -101,9 +102,31 @@ so install the complete v0.7.0 ZIP instead. See
 | kRPC RPC port | `50000` |
 | kRPC stream port | `50001` |
 | Mission Control dashboard and telemetry | `http://127.0.0.1:8090/` |
+| Optional trusted-LAN dashboard | The private IPv4 URL shown by the launcher |
 
 Port `8090` belongs to Mission Control. Do not use it as kRPC's RPC or stream
 port.
+
+## Optional trusted-LAN access
+
+Leave **Allow local network access** off unless every device on the selected
+network is trusted. When enabling it:
+
+1. choose an active private IPv4 address from the LAN address list;
+2. read the **Enable trusted-LAN dashboard access?** warning;
+3. choose **Enable LAN access**, leaving **Remember that I understand this
+   warning** unchecked if you want the warning on every enable action;
+4. start the feed again and use **Copy LAN URL** for the trusted device.
+
+LAN access has no authentication or encryption and gives trusted peers the
+same data and command access as the local dashboard. If Windows prompts, allow
+access on **Private networks only**. Mission Control does not create firewall
+rules. Never forward port `8090` through a router or expose it to a public or
+untrusted network.
+
+Changing LAN enablement or the selected address stops a running feed. While LAN
+access is enabled, **Start** does not open a browser on the host; use **Open
+dashboard** when you also want the local loopback view.
 
 ## Confirm the installation
 

@@ -1,6 +1,6 @@
 # Installation Options
 
-> Applies to Woobie's Mission Control v0.7.0.
+> Applies to Woobie's Mission Control v0.8.0.
 
 The first run of `Start KSP Dashboard.bat` offers four choices. Use Up/Down and Enter, or type the option number and press Enter.
 
@@ -43,3 +43,7 @@ For a read-only diagnostic from Command Prompt:
 ```bat
 "Start KSP Dashboard.bat" --check
 ```
+
+Trusted-LAN access is a launcher runtime setting, not a setup option or an
+additional dependency. Leave it off unless every device on the selected
+Private network is trusted. See [Network and Safety](Network-and-Safety).

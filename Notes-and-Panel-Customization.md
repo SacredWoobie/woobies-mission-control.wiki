@@ -1,11 +1,13 @@
 # Notes and Panel Customization
 
-> Applies to Woobie's Mission Control v0.7.0.
+> Applies to Woobie's Mission Control v0.8.0.
 
 ## Notes integration
 
-Notes support is optional and read-only. Select the main KSP folder in the
-launcher so Mission Control can locate the Notes mod's saved text files.
+[zer0Kerbal's Notes (Kollege Ruled)](https://github.com/zer0Kerbal/Notes)
+support is optional and read-only. Mission Control v0.8.0 is tested with Notes
+`0.17.0.0`. Select the main KSP folder in the launcher so Mission Control can
+locate the mod's saved text files.
 
 The Notes drawer is available in every dashboard scene and supports:
 

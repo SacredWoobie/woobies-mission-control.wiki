@@ -1,10 +1,10 @@
 # Flight Dashboard
 
-> Applies to Woobie's Mission Control v0.7.0.
+> Applies to Woobie's Mission Control v0.8.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/flight-damage-monitor.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/flight-damage-monitor.png" width="900" alt="Woobie's Mission Control v0.7.0 Flight Monitor with its instrument plate, DAMAGE annunciator, and focused broken-part report">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.8.0/docs/images/v0.7.3/flight-ksp2-navball.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.8.0/docs/images/v0.7.3/flight-ksp2-navball.png" width="900" alt="Woobie's Mission Control v0.8.0 Flight Monitor">
   </a>
 </p>
 
@@ -60,8 +60,8 @@ requires another check. Mission Control creates exactly one node and never
 executes the burn.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/flight-plan-workspace.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/flight-plan-workspace.png" width="900" alt="Woobie's Mission Control v0.7.0 Flight Plan workspace">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.8.0/docs/images/v0.7.0/flight-plan-workspace.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.8.0/docs/images/v0.7.0/flight-plan-workspace.png" width="900" alt="Woobie's Mission Control v0.8.0 Flight Plan workspace">
   </a>
 </p>
 

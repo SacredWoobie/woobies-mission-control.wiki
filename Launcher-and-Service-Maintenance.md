@@ -1,6 +1,6 @@
 # Launcher and Service Maintenance
 
-> Applies to Woobie's Mission Control v0.7.0.
+> Applies to Woobie's Mission Control v0.8.0.
 
 ## What the launcher manages
 
@@ -12,7 +12,15 @@
 - Tests a live kRPC connection and expected registered services.
 - Installs or repairs only the four allowlisted Mission Control KSP services.
 - Checks GitHub for stable releases and shows version-specific What's New notes.
-- Reports optional Notes and System Heat detection.
+- Reports optional zer0Kerbal's Notes (Kollege Ruled), including whether its
+  detected version matches the tested `0.17.0.0` release, and System Heat.
+- Configures an optional second dashboard listener for trusted private-network
+  devices while preserving local loopback access.
+
+The v0.8.0 workbench uses two columns when space permits and a single-column
+fallback on narrower windows. Its larger resizable Mission Log supports Feed,
+Preflight, and Warnings filters, warning counts, copy, clear, and follow-tail
+controls without removing any launcher action.
 
 ## Compatibility preflight
 
@@ -34,7 +42,7 @@ are still reported normally.
 
 ## Mission Control KSP services
 
-| Folder and DLL | v0.7.0 version | Purpose |
+| Folder and DLL | v0.8.0 version | Purpose |
 | --- | --- | --- |
 | `WoobiesControlStats/WoobiesControlStats.dll` | `0.2.21.0` | Roster, science, stock thermal data, contract deadlines, packed Flight/resources telemetry, persistent vessel-damage history, KAC recovery, guarded vessel actions, and the Editor electrical snapshot |
 | `KRPC.StageStats/KRPC.StageStats.dll` | `0.2.10.0` | Flight/editor staging, bounded packed Flight stage snapshots, TWR ranges, and VAB/SPH Craft Summary |
@@ -63,6 +71,31 @@ Run the test only after loading a save and entering an active KSP scene. It conf
 
 If a DLL is present but its service is unavailable, restart KSP, reload the save, and inspect `KSP.log` for assembly-load or service-registration errors.
 
+## Trusted-LAN controls
+
+**Allow local network access** is off by default. When enabled, Mission Control
+keeps `127.0.0.1:8090` available and adds a second listener on the selected
+active RFC1918 IPv4 address. **Refresh** rescans the host, and **Copy LAN URL**
+copies the address for a trusted device.
+
+The first off-to-on transition shows **Enable trusted-LAN dashboard access?**.
+The warning explains that there is no authentication or encryption and that a
+peer can view telemetry, finances, contracts, Notes, and vessel information and
+issue every dashboard command, including recovery or termination, system
+controls, and maneuver-node creation. **Remember that I understand this
+warning** is off by default; without it, the warning returns every time LAN
+access is enabled.
+
+Changing LAN enablement or address stops a running feed so displayed settings
+cannot differ from its active listeners. Click **Start** again. With LAN access
+enabled, Start leaves the host browser closed; **Open dashboard** explicitly
+opens the local loopback view.
+
+The launcher rejects loopback, wildcard, public, stale, and unavailable LAN
+selections. It does not create firewall rules. If Windows prompts, allow access
+on **Private networks only**, never Public networks. See
+[Network and Safety](Network-and-Safety) before enabling this feature.
+
 ## Updates and changelog
 
 The launcher performs a cached check against GitHub's public Releases API and
@@ -70,10 +103,10 @@ can open the release page or show the current changelog. Automatic checks can
 be disabled; **Check now** remains available. Update checks do not upload
 telemetry or a GitHub token.
 
-Version 0.6.1 introduced managed-runtime updates, and it can install v0.7.0
-through the explicitly confirmed flow. Version 0.6.0 and older packages,
-source checkouts, and packages without a valid `WMC-INSTALL-MANIFEST.json` must
-use the normal full ZIP.
+Version 0.6.1 introduced managed-runtime updates, and eligible packages can
+install v0.8.0 through the explicitly confirmed flow. Version 0.6.0 and older
+packages, source checkouts, and packages without a valid
+`WMC-INSTALL-MANIFEST.json` must use the normal full ZIP.
 
 When a newer installable release is available, **Review & install** shows the
 target version and managed-file review before asking for explicit confirmation.
@@ -98,5 +131,5 @@ copies, but the updater never follows the selected KSP path and never writes
 the live KSP `GameData` folder.
 
 **View release** remains the manual fallback when a release is not installable
-in-app. See [Upgrading to v0.7.0](Upgrading-to-v0.7.0) for the in-app and
+in-app. See [Upgrading to v0.8.0](Upgrading-to-v0.8.0) for the in-app and
 full-package upgrade paths.

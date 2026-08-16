@@ -2,18 +2,59 @@
 
 ## Local dashboard
 
-Version 0.7.0 serves its compiled browser files and WebSocket telemetry from
-`127.0.0.1:8090` by default. Both the interface and telemetry remain on the
-local computer.
+Version 0.8.0 serves its compiled browser files and WebSocket telemetry from
+`127.0.0.1:8090` by default. With trusted-LAN access off, both the interface
+and telemetry remain on the local computer.
 
-The production server validates the loopback host and browser origin, but the
-WebSocket does not use a login or encryption. Do not bind it to a public
-interface or expose port `8090` to an untrusted network.
+The loopback listener accepts loopback peers only and validates the Host and
+browser Origin for the listener reached. It remains available when trusted-LAN
+access is enabled, so **Open dashboard** can still open the local view.
+
+## Optional trusted-LAN dashboard
+
+The launcher can add a second listener on one selected active RFC1918 private
+IPv4 address. It does not replace or redirect the loopback listener.
+
+This LAN listener has **no authentication and no encryption**. A trusted peer
+can view telemetry, finances, contracts, Notes, and vessel information and can
+issue every dashboard command available locally, including vessel recovery or
+termination, system controls, and maneuver-node creation. Treat this as a
+command-capable control interface, not a read-only telemetry broadcast.
+
+Use it only when every device on the selected network is trusted:
+
+1. select **Allow local network access**;
+2. choose an active private IPv4 address, using **Refresh** when adapters have
+   changed;
+3. read the **Enable trusted-LAN dashboard access?** warning and choose
+   **Enable LAN access**;
+4. optionally select **Remember that I understand this warning**. The checkbox
+   is off by default, so otherwise the warning returns on every off-to-on
+   transition;
+5. click **Start** again, then use **Copy LAN URL** for the trusted device.
+
+Changing LAN enablement or the selected address stops a running feed. This
+prevents the visible settings from differing from the active listeners. While
+LAN access is enabled, **Start** does not automatically open a browser on the
+host; use **Open dashboard** for an explicit local loopback tab.
+
+Mission Control rejects loopback, wildcard, public, stale, and unavailable LAN
+selections. Each listener validates its actual peer, Host, and WebSocket Origin:
+the local listener accepts loopback peers, and the selected LAN listener
+accepts private peers. These checks reduce accidental exposure but are not a
+substitute for authentication or transport encryption.
+
+Mission Control does not create or change Windows firewall rules. If Windows
+prompts, allow Python/Mission Control on **Private networks only**, never Public
+networks. Verify the selected adapter on VPN or multi-network computers. Never
+forward port `8090` through a router or expose it through a public firewall
+profile, VPN route, public hotspot, or the internet. Authentication, TLS,
+internet exposure, and IPv6 are not supported.
 
 ## KSP write boundary
 
-Telemetry, alarms, Notes, and planner calculations remain read-only. Mission
-Control exposes separate guarded commands to switch to the selected vessel,
+Reading telemetry, alarms, Notes, and planner calculations does not change KSP.
+Mission Control also exposes separate guarded commands to switch to the selected vessel,
 edit its name or Tracking Station type, recover it when KSP permits, or
 terminate it after destructive confirmation. Terminating a crewed vessel names
 every Kerbal who would be killed before confirmation.

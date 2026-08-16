@@ -1,10 +1,10 @@
 # Mission Control Overview
 
-> Applies to Woobie's Mission Control v0.7.0.
+> Applies to Woobie's Mission Control v0.8.0.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/space-center-overview.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/space-center-overview.png" width="900" alt="Woobie's Mission Control v0.7.0 Space Center overview">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.8.0/docs/images/v0.7.3/mission-overview-catppuccin-portrait.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.8.0/docs/images/v0.7.3/mission-overview-catppuccin-portrait.png" width="900" alt="Woobie's Mission Control v0.8.0 program overview">
   </a>
 </p>
 
@@ -87,8 +87,8 @@ copy and technical conditions, the absolute KSP due date and universal time,
 rewards, and notes when KSP exposes them.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/active-contract-focus.png">
-    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.7.0/docs/images/v0.7.0/active-contract-focus.png" width="900" alt="Woobie's Mission Control v0.7.0 focused Active Contracts reader with absolute due date">
+  <a href="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.8.0/docs/images/v0.7.0/active-contract-focus.png">
+    <img src="https://raw.githubusercontent.com/SacredWoobie/woobies-mission-control/v0.8.0/docs/images/v0.7.0/active-contract-focus.png" width="900" alt="Woobie's Mission Control v0.8.0 focused Active Contracts reader with absolute due date">
   </a>
 </p>
 
